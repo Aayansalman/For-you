@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cuddle time</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#FFE9EF;color:#5A1F3A;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:24px 16px 40px}
+h1{font-size:1.9rem;margin:6px 0}
+p{margin:4px 0;color:#9A4D6E}
+svg{width:100%;max-width:440px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#her{cursor:pointer}
+.hand{opacity:0;pointer-events:none}
+.hand.go{opacity:1}
+.hand.go .rub{animation:rub .55s ease-in-out 3}
+@keyframes rub{0%{transform:translate(0,0)}25%{transform:translate(16px,-8px)}50%{transform:translate(0,-18px)}75%{transform:translate(-16px,-8px)}100%{transform:translate(0,0)}}
+.h{font-size:20px;fill:#FF5C8A;pointer-events:none;animation:up 1.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-80px);opacity:0}}
+#m{font-size:1.25rem;font-weight:600;color:#5A1F3A;min-height:56px;margin-top:10px}
+.bar{width:260px;height:16px;border-radius:99px;background:#FFC2D4;margin:8px auto;overflow:hidden}
+#fill{height:100%;width:100%;background:#FF5C8A;border-radius:99px;transition:width .6s}
+</style>
+</head>
+<body>
+<h1>Cuddle time</h1>
+<p>Tap her to give rubs</p>
+
+<svg id="s" viewBox="0 0 360 290" role="img" aria-label="Two cartoon people lying in bed under blankets">
+<rect x="14" y="14" width="332" height="262" rx="28" fill="#FFFFFF" stroke="#FFC2D4" stroke-width="4"/>
+<rect x="34" y="34" width="124" height="56" rx="20" fill="#F3E3EA"/>
+<rect x="202" y="34" width="124" height="56" rx="20" fill="#F3E3EA"/>
+
+<ellipse cx="96" cy="72" rx="30" ry="29" fill="#E7B28F"/>
+<path d="M66 68 A30 30 0 0 1 126 68 Z" fill="#33344A"/>
+<rect x="104" y="62" width="34" height="9" rx="4" fill="#33344A"/>
+<circle cx="87" cy="80" r="3" fill="#2B2B3A"/><circle cx="105" cy="80" r="3" fill="#2B2B3A"/>
+<path d="M89 90 Q96 96 103 90" fill="none" stroke="#B5533C" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="34" y="104" width="124" height="158" rx="22" fill="#9CC0FF"/>
+<rect x="34" y="104" width="124" height="16" rx="8" fill="#C4DAFF"/>
+
+<g id="her">
+<ellipse cx="264" cy="80" rx="42" ry="36" fill="#3A2420"/>
+<circle cx="264" cy="74" r="29" fill="#F6CDB0"/>
+<path d="M236 70 C238 46 290 46 292 70 C278 58 250 58 236 70Z" fill="#3A2420"/>
+<g id="eo"><circle cx="255" cy="76" r="3" fill="#2B2B3A"/><circle cx="273" cy="76" r="3" fill="#2B2B3A"/></g>
+<g id="ec" style="display:none"><path d="M249 76 Q255 70 261 76" fill="none" stroke="#2B2B3A" stroke-width="2.5" stroke-linecap="round"/><path d="M267 76 Q273 70 279 76" fill="none" stroke="#2B2B3A" stroke-width="2.5" stroke-linecap="round"/><circle cx="247" cy="86" r="5" fill="#FF9DBB" opacity=".8"/><circle cx="281" cy="86" r="5" fill="#FF9DBB" opacity=".8"/></g>
+<path id="ms" d="M256 91 Q264 86 272 91" fill="none" stroke="#C2405F" stroke-width="2.5" stroke-linecap="round"/>
+<path id="mh" d="M256 88 Q264 97 272 88" fill="none" stroke="#C2405F" stroke-width="2.5" stroke-linecap="round" style="display:none"/>
+<rect x="202" y="104" width="124" height="158" rx="22" fill="#FFB3C7"/>
+<rect x="202" y="104" width="124" height="16" rx="8" fill="#FFD3E0"/>
+<text x="236" y="170" font-size="22" fill="#FF7DA3" opacity=".6">♥</text>
+<text x="280" y="210" font-size="22" fill="#FF7DA3" opacity=".6">♥</text>
