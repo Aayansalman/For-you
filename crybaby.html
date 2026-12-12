@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Comfort For You ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand for soft rounded body text & Dancing Script for romantic letter headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts & Base Styling */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #f3e8ff 50%, #fff5f5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a3541;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Ambient Floating Background Particles */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(8deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(244, 114, 182, 0.4), 0 0 40px rgba(244, 114, 182, 0.2); transform: scale(1); }
+            50% { box-shadow: 0 0 30px rgba(244, 114, 182, 0.7), 0 0 60px rgba(244, 114, 182, 0.4); transform: scale(1.03); }
+        }
+
+        /* Envelope 3D & Opening Animations */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-5px);
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 190px;
+            background: #fbcfe8;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(190, 24, 93, 0.15);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (min-width: 640px) {
+            .envelope {
+                width: 340px;
+                height: 220px;
+            }
+        }
+
+        /* Envelope Flap */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 105px solid #f472b6;
+            border-radius: 16px 16px 0 0;
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+            z-index: 30;
+        }
+
+        @media (min-width: 640px) {
+            .flap {
+                border-left-width: 170px;
+                border-right-width: 170px;
+                border-top-width: 120px;
+            }
+        }
+
+        /* Envelope Pocket */
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, #f9a8d4, #fbcfe8);
+            clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+            border-radius: 0 0 16px 16px;
+            z-index: 20;
+        }
+
+        .pocket-sides {
+            position: absolute;
+            inset: 0;
+            background: #f472b6;
+            opacity: 0.25;
+            clip-path: polygon(0 0, 50% 50%, 0 100%, 100% 100%, 50% 50%, 100% 0);
+            border-radius: 16px;
+            z-index: 15;
+        }
+
+        /* Letter Card inside Envelope */
+        .mini-card {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 80%;
+            background: #fffdfb;
+            border-radius: 12px;
+            z-index: 10;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Envelope Open State */
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .envelope.open .mini-card {
+            transform: translateX(-50%) translateY(-85px);
+        }
+
+        /* Wax Seal Heart */
+        .wax-seal {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 40;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        @media (min-width: 640px) {
+            .wax-seal {
+                top: 100px;
+            }
+        }
+
+        .envelope.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+        }
+
+        /* Couple SVG Animations */
+        @keyframes tearDropLeft {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            30% { opacity: 0.9; }
+            85% { transform: translateY(16px) scale(1); opacity: 0.8; }
+            100% { transform: translateY(20px) scale(0.6); opacity: 0; }
+        }
+
+        @keyframes tearDropRight {
+            0%, 20% { transform: translateY(0) scale(0.8); opacity: 0; }
+            50% { opacity: 0.9; }
+            90% { transform: translateY(15px) scale(1); opacity: 0.8; }
+            100% { transform: translateY(19px) scale(0.6); opacity: 0; }
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-1.5deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+
+        @keyframes boyLeanKiss {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            45%, 55% { transform: translateX(6px) rotate(3deg); }
+        }
+
+        @keyframes handComfort {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(3px, -3px) rotate(-4deg); }
+        }
+
+        @keyframes kissFloat {
+            0% { transform: translate(0, 0) scale(0.5) rotate(-10deg); opacity: 0; }
+            25% { opacity: 1; transform: translate(15px, -12px) scale(1.1) rotate(5deg); }
+            75% { opacity: 0.9; transform: translate(38px, -28px) scale(1) rotate(-5deg); }
+            100% { transform: translate(52px, -42px) scale(0.7) rotate(10deg); opacity: 0; }
+        }
+
+        @keyframes heartRise {
+            0% { transform: translateY(0) scale(0.6); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateY(-45px) scale(1.1); opacity: 0; }
+        }
+
+        .tear-1 { animation: tearDropLeft 2.8s infinite ease-in; }
+        .tear-2 { animation: tearDropRight 3.2s infinite ease-in; }
+        .couple-sway { transform-origin: bottom center; animation: gentleSway 4s infinite ease-in-out; }
+        .boy-lean { transform-origin: bottom center; animation: boyLeanKiss 3.5s infinite ease-in-out; }
+        .comfort-hand { transform-origin: left center; animation: handComfort 2.5s infinite ease-in-out; }
+        
+        .flying-kiss-1 { animation: kissFloat 3.5s infinite ease-out 1.4s; }
+        .flying-kiss-2 { animation: kissFloat 3.5s infinite ease-out 2.6s; }
+        .floating-love-heart { animation: heartRise 3s infinite ease-out; }
+
+        /* Dynamic Particle Bursts */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+            animation: burstFly var(--duration, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstFly {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale, 1.3)) rotate(var(--rot, 25deg));
+                opacity: 0;
+            }
+        }
+
+        /* Warm Glow Overlay for Heating Pad Mode */
+        .warm-hug-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at center, rgba(251, 146, 60, 0.18) 0%, rgba(244, 114, 182, 0.25) 70%, rgba(225, 29, 72, 0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            z-index: 40;
+        }
+        .warm-hug-overlay.active {
+            opacity: 1;
+        }
+
+        /* Smooth Reveal Transition */
+        .fade-in-up {
+            animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Warm Cozy Screen Glow Overlay -->
+    <div id="warmOverlay" class="warm-hug-overlay"></div>
+
+    <!-- Ambient Background Floating Hearts & Stars -->
+    <div id="ambientBackground" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- ========================================== -->
+    <!-- STAGE 1: INITIAL ENVELOPE PROMPT SCREEN    -->
+    <!-- ========================================== -->
+    <main id="envelopeScreen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-10 text-center transition-all duration-700">
+        
+        <!-- Soft Top Badge -->
+        <div class="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-pink-200/80 shadow-sm text-pink-600 text-sm font-semibold">
+            <span>🌸</span>
+            <span>Special Delivery For My Favorite Person</span>
+        </div>
+
+        <!-- Gentle Question Prompt -->
+        <h1 class="font-romantic text-4xl sm:text-5xl md:text-6xl text-pink-700 mb-3 drop-shadow-sm">
+            I made something for you...
+        </h1>
+        <p class="text-base sm:text-lg text-rose-800/80 max-w-md mb-10 font-medium leading-relaxed">
+            I know today might feel a little heavy and uncomfortable. <br class="hidden sm:inline">
+            <span class="font-bold text-pink-600">Will you open it for me?</span>
+        </p>
+
+        <!-- Interactive 3D Envelope -->
+        <div id="envelopeTrigger" class="envelope-wrapper mb-10" role="button" tabindex="0" aria-label="Tap to open your love letter">
+            <div id="envelopeBox" class="envelope">
+                <!-- Flap -->
+                <div class="flap"></div>
+                
+                <!-- Side Folds -->
+                <div class="pocket-sides"></div>
+                
+                <!-- Mini Preview Card Inside -->
+                <div class="mini-card p-3 border border-pink-100">
+                    <span class="text-2xl mb-1">💌</span>
+                    <p class="font-romantic text-xl text-pink-600">For You, My Love</p>
+                </div>
+                
+                <!-- Front Pocket -->
+                <div class="pocket"></div>
+                
+                <!-- Glowing Heart Seal -->
+                <div class="wax-seal w-14 h-14 rounded-full bg-gradient-to-br from-rose-400 to-pink-600 flex items-center justify-center text-white shadow-lg border-2 border-white/80">
+                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glowing Interactive Button -->
+        <button id="openBtn" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 text-white font-bold text-lg shadow-xl shadow-pink-300/60 hover:shadow-pink-400/80 active:scale-95 transition-all duration-300">
+            <span>Tap to Open My Heart</span>
+            <span class="text-xl group-hover:scale-125 transition-transform">💌</span>
+        </button>
+
+        <p class="mt-4 text-xs text-pink-500/80 font-medium animate-pulse">
+            (Tap the envelope or button above)
+        </p>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- STAGE 2: COUPLE ANIMATION & LOVE LETTER    -->
+    <!-- ========================================== -->
+    <section id="letterScreen" class="hidden relative z-10 min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto flex flex-col items-center">
+        
+        <!-- Top Cozy Header -->
+        <div class="w-full flex items-center justify-between mb-4 px-2 fade-in-up">
+            <button id="replayEnvelopeBtn" class="text-xs sm:text-sm font-semibold text-pink-600 hover:text-pink-800 bg-white/70 hover:bg-white px-3.5 py-2 rounded-full border border-pink-200/80 shadow-sm transition flex items-center gap-1.5">
+                <span>✉️</span>
+                <span>Replay Envelope</span>
+            </button>
+            <span class="text-xs sm:text-sm font-semibold text-purple-600 bg-purple-100/80 px-3.5 py-1.5 rounded-full border border-purple-200">
+                Cozy Care Mode ✨
+            </span>
+        </div>
+
+        <!-- Main Card Container -->
+        <div class="w-full bg-white/85 backdrop-blur-md rounded-3xl shadow-2xl shadow-pink-200/60 border border-white p-5 sm:p-8 md:p-10 fade-in-up">
+            
+            <!-- Animated Couple Illustration Card -->
+            <div class="relative w-full rounded-2xl bg-gradient-to-b from-purple-100/80 via-pink-100/70 to-amber-50/80 border border-pink-200/60 p-4 sm:p-6 mb-7 overflow-hidden shadow-inner">
+                
+                <!-- Decorative Cozy Window & Fairy Lights in Background -->
+                <div class="flex justify-between items-center text-xs text-pink-500/80 font-semibold mb-1 px-2">
+                    <span>✨ Always right beside you</span>
+                    <span>Sending endless kisses 💋</span>
+                </div>
+
+                <!-- Custom SVG Couple Animation: Boy Comforting & Kissing Teary-Eyed Girl -->
+                <div class="w-full max-w-md mx-auto">
+                    <svg viewBox="0 0 400 250" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Soft Gradients -->
+                            <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.65"/>
+                                <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="blanketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fbcfe8"/>
+                                <stop offset="100%" stop-color="#e9d5ff"/>
+                            </linearGradient>
+                            <linearGradient id="boyBlackShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#27272a"/>
+                                <stop offset="100%" stop-color="#09090b"/>
+                            </linearGradient>
+                            <linearGradient id="girlFloralOutfit" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#fff1f2"/>
+                                <stop offset="100%" stop-color="#ffe4e6"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Soft Ground Shadow -->
+                        <ellipse cx="200" cy="232" rx="145" ry="14" fill="#f472b6" opacity="0.18"/>
+
+                        <!-- Ambient Floating Hearts Inside Scene -->
+                        <g class="floating-love-heart" style="animation-delay: 0.2s;">
+                            <path d="M195 65 C195 60, 188 60, 188 65 C188 70, 195 75, 195 75 C195 75, 202 70, 202 65 C202 60, 195 60, 195 65 Z" fill="#fb7185"/>
+                        </g>
+                        <g class="floating-love-heart" style="animation-delay: 1.5s;">
+                            <path d="M225 50 C225 44, 217 44, 217 50 C217 56, 225 62, 225 62 C225 62, 233 56, 233 50 C233 44, 225 44, 225 50 Z" fill="#f43f5e"/>
+                        </g>
+
+                        <!-- ===================================== -->
+                        <!-- BOY (LEFT) - BLACK BACKWARDS CAP,     -->
+                        <!-- BLACK SHIRT, CHAIN & LEATHER WATCH    -->
+                        <!-- ===================================== -->
+                        <g class="boy-lean">
+                            <!-- Boy Broad Torso / Black Shirt -->
+                            <path d="M88 232 C88 172, 110 148, 146 148 C180 148, 196 172, 200 232 Z" fill="url(#boyBlackShirt)"/>
+                            
+                            <!-- Silver Chain Necklace -->
+                            <path d="M132 152 Q148 175 166 152" fill="none" stroke="#e4e4e7" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M133 153 Q148 176 165 153" fill="none" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="2 2"/>
+
+                            <!-- Boy Back Arm Hugging Her -->
+                            <path d="M168 166 Q216 163 246 180" fill="none" stroke="#18181b" stroke-width="19" stroke-linecap="round"/>
+
+                            <!-- Boy Neck & Jawline (Warm Olive/Tan Skin Tone) -->
+                            <rect x="137" y="132" width="20" height="24" rx="8" fill="#e5b896"/>
+                            <path d="M112 102 C112 76, 130 64, 152 64 C174 64, 190 78, 189 104 C189 124, 176 140, 155 142 C132 143, 112 126, 112 102 Z" fill="#e5b896"/>
+
+                            <!-- Boy Short Dark Hair Fade -->
+                            <path d="M112 102 C110 86, 118 74, 132 70 L132 88 C122 92, 116 98, 112 102 Z" fill="#1c1917"/>
+
+                            <!-- Boy Signature Black Backwards Snapback Cap -->
+                            <!-- Cap Dome -->
+                            <path d="M114 92 C116 62, 142 54, 168 58 C184 61, 192 74, 190 88 Z" fill="#18181b"/>
+                            <!-- Backwards Brim Facing Left -->
+                            <path d="M116 86 L86 91 C82 92, 83 97, 88 97 L118 93 Z" fill="#09090b"/>
+                            <!-- Snapback Cutout & Silver Buckle Strap on Back -->
+                            <path d="M107 84 Q118 76 127 86" fill="#e5b896"/>
+                            <rect x="109" y="83" width="16" height="4.5" rx="2" fill="#27272a"/>
+                            <rect x="114" y="82.5" width="5" height="5.5" rx="1" fill="#d4d4d8"/>
+
+                            <!-- Boy Masculine Eyebrows -->
+                            <path d="M151 91 Q160 87 168 91" fill="none" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M172 91 Q179 88 185 92" fill="none" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round"/>
+
+                            <!-- Boy Loving Closed Eyes -->
+                            <path d="M153 101 Q160 96 167 101" fill="none" stroke="#1c1917" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M173 101 Q179 97 184 101" fill="none" stroke="#1c1917" stroke-width="2.8" stroke-linecap="round"/>
+
+                            <!-- Boy Subtle Warmth -->
+                            <circle cx="164" cy="111" r="8" fill="url(#blushGrad)" opacity="0.5"/>
+
+                            <!-- Boy Sweet Kissing Lips -->
+                            <path d="M179 115 C185 113, 185 118, 181 119 C185 120, 185 125, 179 123" fill="none" stroke="#be123c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+
+                        <!-- ===================================== -->
+                        <!-- GIRL (RIGHT) - LONG DARK HAIR,        -->
+                        <!-- FLORAL OUTFIT & TEARY EYES            -->
+                        <!-- ===================================== -->
+                        <g class="couple-sway">
+                            <!-- Girl Long Dark Flowing Hair (Back) -->
+                            <path d="M214 105 C208 62, 245 50, 276 60 C304 70, 312 118, 308 195 C286 202, 224 202, 210 190 Z" fill="#141110"/>
+
+                            <!-- Girl Torso / Cozy Floral Outfit -->
+                            <path d="M210 232 C212 175, 228 154, 256 154 C284 154, 300 175, 302 232 Z" fill="url(#girlFloralOutfit)"/>
+                            <!-- Delicate Floral Details on Her Outfit -->
+                            <circle cx="242" cy="176" r="3" fill="#fda4af" opacity="0.7"/>
+                            <circle cx="272" cy="172" r="2.8" fill="#f472b6" opacity="0.6"/>
+                            <circle cx="258" cy="184" r="2.5" fill="#fb7185" opacity="0.6"/>
+
+                            <!-- Girl Neck & Fair Soft Face -->
+                            <rect x="247" y="136" width="16" height="22" rx="8" fill="#ffe8d9"/>
+                            <circle cx="254" cy="107" r="36" fill="#ffe8d9"/>
+
+                            <!-- Girl Side-Parted Long Dark Hair Framing Face -->
+                            <path d="M218 108 C218 74, 246 62, 274 71 C290 77, 294 100, 291 122 C285 100, 272 86, 253 84 C236 83, 225 95, 218 108 Z" fill="#141110"/>
+
+                            <!-- Girl Soft Vulnerable Eyebrows -->
+                            <path d="M227 95 Q234 91 241 96" fill="none" stroke="#1c1917" stroke-width="2.3" stroke-linecap="round"/>
+                            <path d="M251 96 Q258 91 265 95" fill="none" stroke="#1c1917" stroke-width="2.3" stroke-linecap="round"/>
+
+                            <!-- Girl Big Glossy Teary Eyes -->
+                            <circle cx="234" cy="106" r="5.5" fill="#1c1917"/>
+                            <circle cx="232.5" cy="104" r="2" fill="#ffffff"/>
+                            <circle cx="236" cy="108" r="1.2" fill="#ffffff"/>
+                            <path d="M228 111 Q234 115 240 111" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+
+                            <circle cx="258" cy="106" r="5.5" fill="#1c1917"/>
+                            <circle cx="256.5" cy="104" r="2" fill="#ffffff"/>
+                            <circle cx="260" cy="108" r="1.2" fill="#ffffff"/>
+                            <path d="M252 111 Q258 115 264 111" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Animated Sparkling Teardrops Rolling Down Her Cheeks -->
+                            <path class="tear-1" d="M229 113 C229 113, 225 119, 229 122 C233 119, 229 113, 229 113 Z" fill="#60a5fa"/>
+                            <path class="tear-2" d="M263 113 C263 113, 259 119, 263 122 C267 119, 263 113, 263 113 Z" fill="#60a5fa"/>
+
+                            <!-- Girl Rosy Blush -->
+                            <circle cx="226" cy="117" r="8.5" fill="url(#blushGrad)"/>
+                            <circle cx="266" cy="117" r="8.5" fill="url(#blushGrad)"/>
+
+                            <!-- Girl Soft Emotional Lips -->
+                            <path d="M241 123 Q246 126.5 251 123" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <!-- Cozy Warm Blanket Wrapped Around Her Shoulders -->
+                            <path d="M202 186 Q256 172 308 188 L314 232 L198 232 Z" fill="url(#blanketGrad)" opacity="0.95"/>
+                            <path d="M202 186 Q256 172 308 188" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+                        </g>
+
+                        <!-- Boy's Arm & Hand Gently Wiping/Pinching Her Cheek + Brown Leather Watch -->
+                        <g class="comfort-hand">
+                            <!-- Rolled-up Black Sleeve -->
+                            <path d="M162 182 Q180 166 194 152" fill="none" stroke="#18181b" stroke-width="16" stroke-linecap="round"/>
+                            <!-- Forearm -->
+                            <path d="M192 154 Q206 138 220 123" fill="none" stroke="#e5b896" stroke-width="13" stroke-linecap="round"/>
+                            <!-- Brown Leather Strap & Round Watch Dial -->
+                            <line x1="195" y1="141" x2="206" y2="151" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="200" cy="146" r="6.5" fill="#1e293b" stroke="#d97706" stroke-width="1.8"/>
+                            <!-- Gentle Hand Touching Her Cheek -->
+                            <circle cx="222" cy="122" r="8.5" fill="#e5b896"/>
+                        </g>
+
+                        <!-- ===================================== -->
+                        <!-- ANIMATED KISSES FLOATING FROM HIM     -->
+                        <!-- ===================================== -->
+                        <g class="flying-kiss-1" transform="translate(186, 111)">
+                            <text x="0" y="0" font-size="18">💋</text>
+                        </g>
+                        <g class="flying-kiss-2" transform="translate(189, 104)">
+                            <text x="0" y="0" font-size="15">❤️</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Caption Under Illustration -->
+                <p class="text-center text-xs sm:text-sm text-rose-700/90 font-semibold mt-1">
+                    "Come here, let me wipe your tears and cover you in kisses..."
+                </p>
+            </div>
+
+            <!-- ===================================== -->
+            <!-- HEARTFELT COMFORTING LOVE LETTER      -->
+            <!-- ===================================== -->
+            <article class="space-y-4 text-rose-950/90 leading-relaxed text-base sm:text-[17px]">
+                <h2 class="font-romantic text-3xl sm:text-4xl text-pink-600 mb-2">
+                    My Dearest Love,
+                </h2>
+
+                <p>
+                    I know your body is hurting right now, and everything might feel extra exhausting, heavy, or overwhelming today. If I could teleport right next to you this very second, I would wrap you in the warmest blanket, pull you close into my chest, gently wipe away every tear, and kiss your forehead until all the ache melts away.
+                </p>
+
+                <p>
+                    Please don’t push yourself today, my baby. You don't have to be strong or do everything right now. Just curl up, rest your eyes, and let yourself be taken care of. Drink a little warm water, keep something warm on your tummy, and eat whatever comfort treats your heart craves.
+                </p>
+
+                <div class="my-5 p-4 rounded-2xl bg-pink-50/90 border border-pink-200/80 text-pink-800 text-sm sm:text-base font-medium flex items-start gap-3">
+                    <span class="text-2xl mt-0.5">🧸</span>
+                    <p>
+                        <strong>Gentle Reminder:</strong> Your mood swings, your tears, your tiredness—every single part of you is so deeply loved by me. You are never a burden, and you never have to go through painful days alone.
+                    </p>
+                </div>
+
+                <p>
+                    Even when we aren't in the exact same room, my heart is right there holding yours. Close your eyes for a moment and feel my arms wrapped tightly around you. I love you endlessly, today and every single day.
+                </p>
+
+                <div class="pt-3 text-right">
+                    <p class="font-romantic text-2xl sm:text-3xl text-pink-600">
+                        Forever yours, giving you a million kisses ❤️
+                    </p>
+                </div>
+            </article>
+
+            <!-- Divider -->
+            <div class="my-7 border-t border-pink-200/70"></div>
+
+            <!-- ===================================== -->
+            <!-- INTERACTIVE CARE & KISSES BUTTONS     -->
+            <!-- ===================================== -->
+            <div class="text-center">
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-pink-500 mb-4">
+                    Tap whenever you need extra comfort ✨
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Button 1: Forehead Kiss -->
+                    <button onclick="triggerCareAction('kiss', event)" class="care-btn flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-br from-rose-50 to-pink-100 hover:from-rose-100 hover:to-pink-200 border border-pink-200 shadow-sm hover:shadow-md active:scale-95 transition-all">
+                        <span class="text-2xl mb-1">💋</span>
+                        <span class="font-bold text-sm text-rose-800">Forehead Kiss</span>
+                    </button>
+
+                    <!-- Button 2: Tight Warm Hug -->
+                    <button onclick="triggerCareAction('hug', event)" class="care-btn flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-100 hover:from-purple-100 hover:to-pink-200 border border-purple-200 shadow-sm hover:shadow-md active:scale-95 transition-all">
+                        <span class="text-2xl mb-1">🤗</span>
+                        <span class="font-bold text-sm text-purple-900">Tight Warm Hug</span>
+                    </button>
+
+                    <!-- Button 3: Heating Pad & Chocolates -->
+                    <button onclick="triggerCareAction('treat', event)" class="care-btn flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-rose-100 hover:from-amber-100 hover:to-rose-200 border border-amber-200 shadow-sm hover:shadow-md active:scale-95 transition-all">
+                        <span class="text-2xl mb-1">🍫</span>
+                        <span class="font-bold text-sm text-amber-900">Warmth & Chocolates</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Comfort Note Toast Box -->
+                <div id="comfortToast" class="mt-5 min-h-[56px] flex items-center justify-center px-4 py-3 rounded-2xl bg-white border border-pink-200 shadow-sm text-sm sm:text-base font-semibold text-pink-700 transition-all duration-300 opacity-0 transform translate-y-2">
+                    <span id="comfortToastText">Sending you all my love...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 mb-4 text-center text-xs text-pink-500/80 font-medium">
+            Made with all my love just to see you smile 🌸
+        </footer>
+    </section>
+
+    <script>
+        // ==========================================
+        // 1. AMBIENT FLOATING PARTICLES GENERATOR
+        // ==========================================
+        const ambientContainer = document.getElementById('ambientBackground');
+        const ambientIcons = ['🌸', '💗', '✨', '🤍', '🌷'];
+
+        function createAmbientParticles() {
+            const count = window.innerWidth < 640 ? 12 : 20;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.textContent = ambientIcons[i % ambientIcons.length];
+                el.style.position = 'absolute';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = Math.random() * 100 + 'vh';
+                el.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                el.style.opacity = (Math.random() * 0.35 + 0.15).toFixed(2);
+                el.style.animation = `floatSlow ${Math.random() * 5 + 5}s ease-in-out infinite`;
+                el.style.animationDelay = `-${Math.random() * 5}s`;
+                ambientContainer.appendChild(el);
+            }
+        }
+        createAmbientParticles();
+
+        // ==========================================
+        // 2. PARTICLE BURST EFFECT HELPER
+        // ==========================================
+        function spawnBurst(x, y, emojis, count = 18) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'burst-particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Random trajectory
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const distance = 70 + Math.random() * 140;
+                const tx = Math.cos(angle) * distance + 'px';
+                const ty = (Math.sin(angle) * distance - 40) + 'px';
+                const rot = (Math.random() * 90 - 45) + 'deg';
+                const scale = (0.9 + Math.random() * 0.8).toFixed(2);
+                const duration = (1.2 + Math.random() * 0.8).toFixed(2) + 's';
+
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.fontSize = (18 + Math.random() * 14) + 'px';
+                particle.style.setProperty('--tx', tx);
+                particle.style.setProperty('--ty', ty);
+                particle.style.setProperty('--rot', rot);
+                particle.style.setProperty('--scale', scale);
+                particle.style.setProperty('--duration', duration);
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 2100);
+            }
+        }
+
+        // ==========================================
+        // 3. ENVELOPE OPENING FLOW
+        // ==========================================
+        const envelopeTrigger = document.getElementById('envelopeTrigger');
+        const envelopeBox = document.getElementById('envelopeBox');
+        const openBtn = document.getElementById('openBtn');
+        const envelopeScreen = document.getElementById('envelopeScreen');
+        const letterScreen = document.getElementById('letterScreen');
+        const replayEnvelopeBtn = document.getElementById('replayEnvelopeBtn');
+
+        let isOpening = false;
+
+        function handleOpenEnvelope(e) {
+            if (isOpening) return;
+            isOpening = true;
+
+            // Get coordinates for heart explosion
+            const rect = envelopeBox.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // Trigger envelope flap & card pop animation
+            envelopeBox.classList.add('open');
+            spawnBurst(centerX, centerY, ['💖', '💋', '✨', '🌸', '💕'], 26);
+
+            // Transition smoothly to the couple illustration & love letter
+            setTimeout(() => {
+                envelopeScreen.style.opacity = '0';
+                envelopeScreen.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    envelopeScreen.classList.add('hidden');
+                    letterScreen.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Welcome shower of gentle kisses
+                    spawnBurst(window.innerWidth / 2, window.innerHeight * 0.3, ['💋', '❤️', '✨'], 14);
+                }, 500);
+            }, 950);
+        }
+
+        envelopeTrigger.addEventListener('click', handleOpenEnvelope);
+        openBtn.addEventListener('click', handleOpenEnvelope);
+        envelopeTrigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleOpenEnvelope(e);
+            }
+        });
+
+        // Replay Envelope Option
+        replayEnvelopeBtn.addEventListener('click', () => {
+            isOpening = false;
+            envelopeBox.classList.remove('open');
+            letterScreen.classList.add('hidden');
+            envelopeScreen.classList.remove('hidden');
+            envelopeScreen.style.opacity = '1';
+            envelopeScreen.style.transform = 'scale(1)';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ==========================================
+        // 4. INTERACTIVE CARE BUTTONS & SWEET NOTES
+        // ==========================================
+        const comfortToast = document.getElementById('comfortToast');
+        const comfortToastText = document.getElementById('comfortToastText');
+        const warmOverlay = document.getElementById('warmOverlay');
+        let toastTimeout;
+
+        const careMessages = {
+            kiss: [
+                "Mwah! 💋 A soft, lingering kiss right on your forehead to take the pain away.",
+                "Kissing your cheeks, your nose, and your forehead—I love you so much! 😘",
+                "Sending a thousand gentle kisses to my favorite girl right now 💋💕"
+            ],
+            hug: [
+                "Wrapping my arms tightly around you... rest your head on my shoulder, baby 🤗💗",
+                "Holding you super close and keeping you safe and cozy. Don't move a muscle! 🧸",
+                "A long, warm bear hug just for you. Take a deep breath, I've got you 💞"
+            ],
+            treat: [
+                "Virtual heating pad activated 🔥 + unlimited dark chocolates & warm tea for my princess! 🍫☕",
+                "Here is your favorite chocolate and a cozy blanket—doctor's orders: zero stress today! 🍫✨",
+                "Sending warm tummy comfort and sweet treats straight to your bed 🧸🍫"
+            ]
+        };
+
+        function triggerCareAction(type, event) {
+            // Determine burst origin from button click
+            const btnRect = event.currentTarget.getBoundingClientRect();
+            const x = btnRect.left + btnRect.width / 2;
+            const y = btnRect.top + btnRect.height / 2;
+
+            // Choose emojis & special effects based on care type
+            if (type === 'kiss') {
+                spawnBurst(x, y, ['💋', '😘', '💖', '💕'], 20);
+            } else if (type === 'hug') {
+                spawnBurst(x, y, ['🤗', '🧸', '💗', '✨'], 20);
+                // Trigger soft warm screen hug glow
+                warmOverlay.classList.add('active');
+                setTimeout(() => warmOverlay.classList.remove('active'), 2500);
+            } else if (type === 'treat') {
+                spawnBurst(x, y, ['🍫', '☕', '🍓', '🔥', '💖'], 20);
+                warmOverlay.classList.add('active');
+                setTimeout(() => warmOverlay.classList.remove('active'), 2500);
+            }
+
+            // Pick a sweet comforting message
+            const list = careMessages[type];
+            const randomMsg = list[Math.floor(Math.random() * list.length)];
+            
+            comfortToastText.textContent = randomMsg;
+            comfortToast.classList.remove('opacity-0', 'translate-y-2');
+            comfortToast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                comfortToast.classList.remove('opacity-100', 'translate-y-0');
+                comfortToast.classList.add('opacity-0', 'translate-y-2');
+            }, 5500);
+        }
+    </script>
+</body>
+</html>
