@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Your Pocket Caretaker & Heating Pad ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand for soft rounded UI & Dancing Script for romantic headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           BASE NOCTURNAL VELVET & WARM ROSE THEME
+           ========================================== */
+        :root {
+            --bg-plum: #1a0d14;
+            --bg-card: rgba(42, 20, 32, 0.78);
+            --rose-gold: #f4a2b8;
+            --warm-amber: #ff9e5e;
+            --cream-text: #fff5f7;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #361727 0%, #1a0d14 60%, #11070c 100%);
+            color: var(--cream-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Prevent mobile context menu / text selection on press-and-hold pad */
+        .no-select-touch {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* ==========================================
+           AMBIENT FLOATING SPARKLES & HEAT GLOW
+           ========================================== */
+        @keyframes floatAmbient {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.25; }
+            50% { transform: translateY(-18px) scale(1.1); opacity: 0.6; }
+        }
+
+        @keyframes pulseCareKit {
+            0%, 100% {
+                box-shadow: 0 0 25px rgba(255, 158, 94, 0.35), 0 0 50px rgba(244, 162, 184, 0.25);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 158, 94, 0.65), 0 0 75px rgba(244, 162, 184, 0.45);
+                transform: scale(1.03);
+            }
+        }
+
+        .care-kit-glow {
+            animation: pulseCareKit 2.8s infinite ease-in-out;
+        }
+
+        /* Fullscreen Warm Amber Heatwave Overlay when holding pad */
+        #screenHeatOverlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 62%, rgba(255, 145, 77, 0.34) 0%, rgba(244, 114, 182, 0.16) 55%, transparent 85%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 30;
+        }
+
+        #screenHeatOverlay.heating-active {
+            opacity: 1;
+            animation: heatBreath 1.6s infinite ease-in-out;
+        }
+
+        @keyframes heatBreath {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* ==========================================
+           COUPLE SVG CHARACTER ANIMATIONS
+           ========================================== */
+        @keyframes gentleRock {
+            0%, 100% { transform: rotate(-1.2deg) translateY(0px); }
+            50% { transform: rotate(1.2deg) translateY(-2px); }
+        }
+
+        @keyframes boyForeheadLean {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            45%, 55% { transform: translate(7px, 3px) rotate(3.5deg); }
+        }
+
+        @keyframes tummyRubMotion {
+            0%   { transform: translate(0px, 0px) rotate(0deg); }
+            25%  { transform: translate(6px, -4px) rotate(-3deg); }
+            50%  { transform: translate(10px, 2px) rotate(0deg); }
+            75%  { transform: translate(4px, 5px) rotate(3deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
+        @keyframes tearFall1 {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            25% { opacity: 0.95; }
+            85% { transform: translateY(15px) scale(1); opacity: 0.85; }
+            100% { transform: translateY(19px) scale(0.5); opacity: 0; }
+        }
+
+        @keyframes tearFall2 {
+            0%, 20% { transform: translateY(0) scale(0.8); opacity: 0; }
+            45% { opacity: 0.95; }
+            90% { transform: translateY(14px) scale(1); opacity: 0.85; }
+            100% { transform: translateY(18px) scale(0.5); opacity: 0; }
+        }
+
+        @keyframes kissToForehead {
+            0%   { transform: translate(0px, 0px) scale(0.4) rotate(-12deg); opacity: 0; }
+            30%  { opacity: 1; transform: translate(22px, -10px) scale(1.15) rotate(4deg); }
+            75%  { opacity: 0.95; transform: translate(46px, -18px) scale(1.05) rotate(-4deg); }
+            100% { transform: translate(60px, -24px) scale(0.75) rotate(8deg); opacity: 0; }
+        }
+
+        @keyframes tummyHeatPulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.45; }
+            50% { transform: scale(1.18); opacity: 0.85; }
+        }
+
+        @keyframes hugSqueeze {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.045) translateY(-2px); }
+            60% { transform: scale(1.02); }
+        }
+
+        .couple-rock {
+            transform-origin: bottom center;
+            animation: gentleRock 4.5s infinite ease-in-out;
+        }
+
+        .boy-lean-kiss {
+            transform-origin: 145px 195px;
+            animation: boyForeheadLean 4.2s infinite ease-in-out;
+        }
+
+        .rubbing-arm {
+            transform-origin: 158px 168px;
+            animation: tummyRubMotion 3s infinite ease-in-out;
+        }
+
+        /* Fast tummy rub state when user taps "Rub My Tummy" or holds Heating Pad */
+        .rubbing-arm.fast-rub {
+            animation-duration: 1.15s;
+        }
+
+        /* Tight hug state */
+        .hug-active {
+            animation: hugSqueeze 1.4s ease-in-out 2;
+        }
+
+        .tear-drop-1 { animation: tearFall1 3s infinite ease-in; }
+        .tear-drop-2 { animation: tearFall2 3.4s infinite ease-in; }
+
+        .kiss-particle-1 { animation: kissToForehead 4.2s infinite ease-out 1.7s; }
+        .kiss-particle-2 { animation: kissToForehead 4.2s infinite ease-out 2.3s; }
+
+        .tummy-aura {
+            transform-origin: 256px 195px;
+            animation: tummyHeatPulse 2.4s infinite ease-in-out;
+            transition: opacity 0.4s ease;
+        }
+
+        /* ==========================================
+           HEATING PAD RIPPLE & PARTICLE BURSTS
+           ========================================== */
+        @keyframes padRipple {
+            0% { transform: scale(0.92); opacity: 0.8; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        .pad-ripple-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 2px solid #ff9e5e;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .heating-pad-btn.active .pad-ripple-ring-1 {
+            animation: padRipple 1.5s infinite ease-out;
+        }
+        .heating-pad-btn.active .pad-ripple-ring-2 {
+            animation: padRipple 1.5s infinite ease-out 0.75s;
+        }
+
+        .burst-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+            animation: burstFloat var(--dur, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstFloat {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+                opacity: 1;
+            }
+            75% { opacity: 1; }
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--sc, 1.25)) rotate(var(--rot, 20deg));
+                opacity: 0;
+            }
+        }
+
+        .fade-in-section {
+            animation: fadeInSec 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInSec {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-rose-400/30 selection:text-rose-100">
+
+    <!-- Fullscreen Warm Amber Glow Overlay -->
+    <div id="screenHeatOverlay"></div>
+
+    <!-- Ambient Starlight & Warm Sparks -->
+    <div id="ambientLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- ========================================================
+         SCREEN 1: COZY OPENING CARE-KIT PROMPT
+         ======================================================== -->
+    <main id="introScreen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-10 text-center transition-all duration-700">
+        
+        <!-- Top Pill -->
+        <div class="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/80 border border-rose-400/30 text-rose-200 text-xs sm:text-sm font-semibold shadow-lg">
+            <span>🌙</span>
+            <span>Emergency Comfort Delivery For My Baby</span>
+        </div>
+
+        <!-- Glowing Care-Kit / Envelope Icon -->
+        <div id="careKitBox" role="button" tabindex="0" aria-label="Open Care Kit" class="care-kit-glow cursor-pointer mb-8 w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-[#3d1c2e] via-[#2b1220] to-[#4a2030] border-2 border-amber-300/40 flex flex-col items-center justify-center relative group transition-transform duration-300 hover:scale-105">
+            <!-- Warm Heart Seal -->
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500/20 to-rose-500/30 border border-rose-300/30 flex items-center justify-center text-4xl sm:text-5xl mb-1 group-hover:scale-110 transition-transform">
+                💌
+            </div>
+            <span class="text-[11px] font-bold tracking-wider uppercase text-amber-200/90">For Your Tummy</span>
+            
+            <!-- Corner Warmth Badge -->
+            <span class="absolute -top-2.5 -right-2.5 bg-gradient-to-r from-amber-500 to-rose-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md">
+                Warm 🔥
+            </span>
+        </div>
+
+        <!-- Romantic Prompt Text -->
+        <h1 class="font-romantic text-4xl sm:text-5xl md:text-6xl text-rose-200 mb-4 leading-tight drop-shadow">
+            My love, I know your tummy hurts right now...
+        </h1>
+        <p class="text-base sm:text-lg text-rose-100/80 max-w-md mb-9 leading-relaxed font-medium">
+            I made a little virtual heating pad and pocket caretaker just for you. <br class="hidden sm:inline">
+            <span class="text-amber-300 font-bold">Will you open this for me?</span>
+        </p>
+
+        <!-- Pulsing Open Button -->
+        <button id="openCareKitBtn" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-bold text-lg shadow-xl shadow-rose-900/60 hover:shadow-amber-500/30 active:scale-95 transition-all duration-300">
+            <span>Open My Care Kit ❤️</span>
+        </button>
+
+        <p class="mt-4 text-xs text-rose-300/60 font-medium">
+            Turn up your screen brightness & cozy up under your blanket
+        </p>
+    </main>
+
+    <!-- ========================================================
+         SCREEN 2: POCKET CARETAKER & VIRTUAL HEATING PAD
+         ======================================================== -->
+    <section id="caretakerScreen" class="hidden relative z-10 min-h-screen py-6 px-4 sm:px-6 max-w-xl mx-auto flex flex-col items-center">
+        
+        <!-- Top Status Bar -->
+        <div class="w-full flex items-center justify-between mb-4 px-1 fade-in-section">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-amber-200/90 bg-[#2a1420]/90 border border-amber-400/25 px-3.5 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <span>Caretaker Mode: Active</span>
+            </div>
+            <button id="resetIntroBtn" class="text-xs text-rose-300/80 hover:text-rose-100 bg-[#2a1420]/80 px-3 py-1.5 rounded-full border border-rose-400/20 transition">
+                Replay Intro ↺
+            </button>
+        </div>
+
+        <!-- ====================================================
+             1. ANIMATED COUPLE ILLUSTRATION CARD
+             ==================================================== -->
+        <div id="coupleCard" class="w-full rounded-3xl bg-gradient-to-b from-[#2e1523] via-[#24101b] to-[#1e0d16] border border-rose-300/20 shadow-2xl p-4 sm:p-5 mb-5 relative overflow-hidden fade-in-section">
+            
+            <!-- Subtle Header inside Card -->
+            <div class="flex justify-between items-center text-[11px] sm:text-xs font-semibold text-rose-200/75 mb-1 px-1">
+                <span>✨ Rubbing your tummy & kissing your forehead</span>
+                <span id="sceneStatusBadge" class="text-amber-300">Warm & Cozy</span>
+            </div>
+
+            <!-- Custom SVG Couple Scene -->
+            <div class="w-full max-w-md mx-auto">
+                <svg id="coupleSvg" viewBox="0 0 400 255" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Rosy Cheek Blush -->
+                        <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.7"/>
+                            <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+                        </radialGradient>
+
+                        <!-- Warm Amber Heating Pad Glow over Her Tummy -->
+                        <radialGradient id="tummyWarmGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ff9e5e" stop-opacity="0.85"/>
+                            <stop offset="45%" stop-color="#fb7185" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#ff9e5e" stop-opacity="0"/>
+                        </radialGradient>
+
+                        <!-- Boy Black T-Shirt -->
+                        <linearGradient id="boyTee" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#27272a"/>
+                            <stop offset="100%" stop-color="#09090b"/>
+                        </linearGradient>
+
+                        <!-- Cozy Blanket -->
+                        <linearGradient id="cozyBlanket" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4c1d35"/>
+                            <stop offset="100%" stop-color="#311222"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Soft Ground / Bed Pillow Shadow -->
+                    <ellipse cx="205" cy="238" rx="155" ry="13" fill="#000000" opacity="0.45"/>
+
+                    <!-- ============================================
+                         GIRLFRIEND (RIGHT) - RESTING ON PILLOW / HIM
+                         ============================================ -->
+                    <g class="couple-rock">
+                        <!-- Soft Plush Pillow Behind Her -->
+                        <rect x="215" y="74" width="125" height="92" rx="34" fill="#3b192b" stroke="#f4a2b8" stroke-opacity="0.2" stroke-width="2"/>
+
+                        <!-- Girl Long Dark Straight/Wavy Hair (Back Layer) -->
+                        <path d="M210 105 C205 60, 245 48, 278 58 C308 68, 318 118, 312 198 C288 206, 224 205, 208 192 Z" fill="#120e0d"/>
+
+                        <!-- Girl Torso / Cozy Lounge Top -->
+                        <path d="M206 235 C208 175, 226 154, 256 154 C286 154, 304 175, 306 235 Z" fill="#59233e"/>
+
+                        <!-- Warm Amber Heat Aura Radiating Over Her Tummy -->
+                        <circle id="tummyHeatCircle" cx="256" cy="196" r="46" fill="url(#tummyWarmGlow)" class="tummy-aura" style="opacity: 0.45;"/>
+
+                        <!-- Girl Neck & Warm Fair Face -->
+                        <rect x="247" y="136" width="16" height="22" rx="8" fill="#f7d5c0"/>
+                        <circle cx="254" cy="107" r="36" fill="#f7d5c0"/>
+
+                        <!-- Girl Hair Front Framing & Side Part -->
+                        <path d="M218 108 C218 72, 246 60, 275 70 C292 76, 296 100, 293 122 C286 98, 273 84, 253 82 C235 81, 225 94, 218 108 Z" fill="#120e0d"/>
+
+                        <!-- Girl Soft Pained Eyebrows -->
+                        <path d="M227 95 Q234 90 241 96" fill="none" stroke="#1c1917" stroke-width="2.3" stroke-linecap="round"/>
+                        <path d="M251 96 Q258 90 265 95" fill="none" stroke="#1c1917" stroke-width="2.3" stroke-linecap="round"/>
+
+                        <!-- Girl Glossy Teary Eyes -->
+                        <circle cx="234" cy="106" r="5.5" fill="#1c1917"/>
+                        <circle cx="232.5" cy="104" r="2" fill="#ffffff"/>
+                        <path d="M228 111 Q234 115 240 111" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+
+                        <circle cx="258" cy="106" r="5.5" fill="#1c1917"/>
+                        <circle cx="256.5" cy="104" r="2" fill="#ffffff"/>
+                        <path d="M252 111 Q258 115 264 111" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Animated Sparkling Teardrops -->
+                        <path class="tear-drop-1" d="M229 113 C229 113, 225 119, 229 122 C233 119, 229 113, 229 113 Z" fill="#7dd3fc"/>
+                        <path class="tear-drop-2" d="M263 113 C263 113, 259 119, 263 122 C267 119, 263 113, 263 113 Z" fill="#7dd3fc"/>
+
+                        <!-- Girl Rosy Cheeks -->
+                        <circle cx="226" cy="117" r="9" fill="url(#cheekBlush)"/>
+                        <circle cx="266" cy="117" r="9" fill="url(#cheekBlush)"/>
+
+                        <!-- Girl Soft Vulnerable Lips -->
+                        <path d="M242 123 Q246 126 250 123" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
+
+                        <!-- Girl's Own Hand Resting Over Her Tummy -->
+                        <path d="M294 176 Q284 196 266 198" fill="none" stroke="#f7d5c0" stroke-width="11" stroke-linecap="round"/>
+
+                        <!-- Cozy Blanket Draped Over Lower Half -->
+                        <path d="M202 204 Q256 194 310 206 L314 236 L198 236 Z" fill="url(#cozyBlanket)" stroke="#f4a2b8" stroke-opacity="0.25" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- ============================================
+                         BOYFRIEND (LEFT) - BACKWARDS BLACK CAP,
+                         BLACK TEE, SILVER CHAIN & BROWN WATCH
+                         ============================================ -->
+                    <g class="boy-lean-kiss">
+                        <!-- Boy Broad Torso / Black T-Shirt -->
+                        <path d="M84 236 C84 172, 108 148, 145 148 C180 148, 198 172, 202 236 Z" fill="url(#boyTee)"/>
+
+                        <!-- Thin Silver Chain Necklace -->
+                        <path d="M131 152 Q147 175 165 152" fill="none" stroke="#e4e4e7" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M132 153 Q147 176 164 153" fill="none" stroke="#a1a1aa" stroke-width="0.9" stroke-dasharray="2 2"/>
+
+                        <!-- Boy Right Arm Around Her Back / Shoulders -->
+                        <path d="M168 164 Q216 160 245 174" fill="none" stroke="#18181b" stroke-width="18" stroke-linecap="round"/>
+
+                        <!-- Boy Neck & Warm South Asian Skin Tone -->
+                        <rect x="136" y="132" width="20" height="24" rx="8" fill="#dfa983"/>
+                        <path d="M110 102 C110 76, 128 64, 150 64 C172 64, 188 78, 187 104 C187 124, 174 140, 153 142 C130 143, 110 126, 110 102 Z" fill="#dfa983"/>
+
+                        <!-- Short Dark Hair Fade on Side -->
+                        <path d="M110 102 C108 86, 116 74, 130 70 L130 88 C120 92, 114 98, 110 102 Z" fill="#181512"/>
+
+                        <!-- Boy Backwards Black Baseball Cap with Silver Buckle Strap -->
+                        <path d="M112 92 C114 62, 140 54, 166 58 C182 61, 190 74, 188 88 Z" fill="#18181b"/>
+                        <!-- Backwards Brim Facing Left -->
+                        <path d="M114 86 L84 91 C80 92, 81 97, 86 97 L116 93 Z" fill="#09090b"/>
+                        <!-- Snapback Cutout & Silver Buckle Strap -->
+                        <path d="M105 84 Q116 76 125 86" fill="#dfa983"/>
+                        <rect x="107" y="83" width="16" height="4.5" rx="2" fill="#27272a"/>
+                        <rect x="112" y="82.5" width="5" height="5.5" rx="1" fill="#e4e4e7"/>
+
+                        <!-- Boy Caring, Protective Eyebrows -->
+                        <path d="M150 91 Q159 87 167 91" fill="none" stroke="#181512" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M171 91 Q178 88 184 92" fill="none" stroke="#181512" stroke-width="3.2" stroke-linecap="round"/>
+
+                        <!-- Boy Tender Closed Eyes (Giving Forehead Kiss) -->
+                        <path d="M152 101 Q159 96 166 101" fill="none" stroke="#181512" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M172 101 Q178 97 183 101" fill="none" stroke="#181512" stroke-width="2.8" stroke-linecap="round"/>
+
+                        <!-- Boy Sweet Kissing Lips -->
+                        <path d="M178 114 C184 112, 184 117, 180 118 C184 119, 184 124, 178 122" fill="none" stroke="#f43f5e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+
+                    <!-- ============================================
+                         BOY'S LEFT ARM WITH BROWN LEATHER WATCH
+                         GENTLY RUBBING HER TUMMY IN CIRCLES
+                         ============================================ -->
+                    <g id="tummyRubArm" class="rubbing-arm">
+                        <!-- Black T-Shirt Sleeve -->
+                        <path d="M154 174 Q178 186 198 192" fill="none" stroke="#18181b" stroke-width="17" stroke-linecap="round"/>
+                        <!-- Boy Forearm -->
+                        <path d="M196 191 Q224 196 248 196" fill="none" stroke="#dfa983" stroke-width="13" stroke-linecap="round"/>
+                        <!-- Brown Leather Watch Strap & Dark Round Dial on Left Wrist -->
+                        <line x1="226" y1="189" x2="226" y2="203" stroke="#78350f" stroke-width="6.5" stroke-linecap="round"/>
+                        <circle cx="226" cy="196" r="6.8" fill="#18181b" stroke="#d97706" stroke-width="1.8"/>
+                        <!-- Gentle Warm Hand Resting & Rubbing Her Tummy -->
+                        <ellipse cx="252" cy="196" rx="11" ry="8" fill="#dfa983"/>
+                    </g>
+
+                    <!-- ============================================
+                         ANIMATED FOREHEAD KISSES FLOATING TO HER
+                         ============================================ -->
+                    <g class="kiss-particle-1" transform="translate(184, 108)">
+                        <text x="0" y="0" font-size="17">💋</text>
+                    </g>
+                    <g class="kiss-particle-2" transform="translate(188, 100)">
+                        <text x="0" y="0" font-size="14">❤️</text>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Live Whisper Caption under SVG -->
+            <p id="liveWhisperCaption" class="text-center text-xs sm:text-sm text-rose-200/90 font-medium mt-1 italic">
+                "Shhh, don't cry baby... let me warm your tummy and kiss your forehead."
+            </p>
+        </div>
+
+        <!-- ====================================================
+             2. INTERACTIVE "HOLD TO WARM YOUR TUMMY" HEATING PAD
+             ==================================================== -->
+        <div class="w-full rounded-3xl bg-[#2a1420]/90 border border-amber-400/30 shadow-xl p-5 sm:p-6 mb-5 fade-in-section">
+            
+            <!-- Cramp Relief & Love Meter Header -->
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                    <span>🔥</span>
+                    <span>Tummy Comfort & Love Meter</span>
+                </span>
+                <span id="comfortPercentText" class="text-sm sm:text-base font-bold text-rose-100">0%</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-3.5 rounded-full bg-[#160a10] border border-rose-300/20 overflow-hidden p-0.5 mb-3">
+                <div id="comfortProgressBar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-500 to-amber-300 transition-all duration-150" style="width: 0%;"></div>
+            </div>
+
+            <!-- Milestone Reassurance Box -->
+            <div id="milestoneBox" class="min-h-[46px] flex items-center justify-center text-center px-3 py-2 rounded-2xl bg-[#1b0c14]/90 border border-rose-300/15 mb-5">
+                <p id="milestoneText" class="text-xs sm:text-sm font-semibold text-rose-200/90">
+                    Press and hold the warm pad below to send soothing heat to your tummy...
+                </p>
+            </div>
+
+            <!-- Tactile Press & Hold Heating Pad Button -->
+            <div class="flex flex-col items-center">
+                <button id="heatingPadBtn" type="button" class="heating-pad-btn no-select-touch relative w-full sm:w-80 py-5 px-6 rounded-full bg-gradient-to-r from-[#4a1c2e] via-[#5e2334] to-[#4a1c2e] border-2 border-amber-400/50 shadow-lg shadow-amber-950/50 flex flex-col items-center justify-center cursor-pointer transition-all duration-200 active:scale-95">
+                    <!-- Expanding Heat Ripple Rings -->
+                    <span class="pad-ripple-ring pad-ripple-ring-1"></span>
+                    <span class="pad-ripple-ring pad-ripple-ring-2"></span>
+
+                    <div class="flex items-center gap-2.5 text-base sm:text-lg font-bold text-amber-200 pointer-events-none">
+                        <span id="padIcon" class="text-2xl">🔥</span>
+                        <span id="padLabel">Press & Hold to Warm Your Tummy</span>
+                    </div>
+                    <span id="padSubLabel" class="text-[11px] text-rose-200/70 font-medium mt-0.5 pointer-events-none">
+                        Hold your thumb here • Gentle warmth & vibration
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             3. INTERACTIVE CARE & CRAVING MENU (4 BUTTONS)
+             ==================================================== -->
+        <div class="w-full rounded-3xl bg-[#2a1420]/85 border border-rose-300/20 shadow-xl p-5 sm:p-6 mb-5 fade-in-section">
+            <h2 class="text-center text-xs sm:text-sm font-bold uppercase tracking-wider text-rose-300 mb-4">
+                Tell Me What You Need Right Now 💕
+            </h2>
+
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Action 1: Rub My Tummy -->
+                <button onclick="handleCareMenu('rub', event)" class="flex flex-col items-center justify-center text-center p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#3b192b] to-[#29111e] hover:from-[#4a2036] hover:to-[#331525] border border-amber-400/25 shadow-md active:scale-95 transition-all">
+                    <span class="text-2xl sm:text-3xl mb-1.5">🤲</span>
+                    <span class="font-bold text-xs sm:text-sm text-amber-200">Rub My Tummy</span>
+                </button>
+
+                <!-- Action 2: Forehead Kisses -->
+                <button onclick="handleCareMenu('kisses', event)" class="flex flex-col items-center justify-center text-center p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#3b192b] to-[#29111e] hover:from-[#4a2036] hover:to-[#331525] border border-rose-400/25 shadow-md active:scale-95 transition-all">
+                    <span class="text-2xl sm:text-3xl mb-1.5">😘</span>
+                    <span class="font-bold text-xs sm:text-sm text-rose-200">Forehead Kisses</span>
+                </button>
+
+                <!-- Action 3: Chocolates & Warm Tea -->
+                <button onclick="handleCareMenu('treats', event)" class="flex flex-col items-center justify-center text-center p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#3b192b] to-[#29111e] hover:from-[#4a2036] hover:to-[#331525] border border-amber-400/25 shadow-md active:scale-95 transition-all">
+                    <span class="text-2xl sm:text-3xl mb-1.5">🍫☕</span>
+                    <span class="font-bold text-xs sm:text-sm text-amber-100">Chocolates & Warm Tea</span>
+                </button>
+
+                <!-- Action 4: Just Hold Me Tight -->
+                <button onclick="handleCareMenu('hug', event)" class="flex flex-col items-center justify-center text-center p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#3b192b] to-[#29111e] hover:from-[#4a2036] hover:to-[#331525] border border-rose-400/25 shadow-md active:scale-95 transition-all">
+                    <span class="text-2xl sm:text-3xl mb-1.5">🫂</span>
+                    <span class="font-bold text-xs sm:text-sm text-rose-200">Just Hold Me Tight</span>
+                </button>
+            </div>
+
+            <!-- Sweet Pop-Up Note Display -->
+            <div id="carePopupBox" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-rose-950/90 to-amber-950/80 border border-amber-300/35 text-center shadow-inner transition-all">
+                <p id="carePopupText" class="text-xs sm:text-sm font-semibold text-cream-text leading-relaxed"></p>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             4. HEARTFELT COMFORT LOVE LETTER CARD
+             ==================================================== -->
+        <article class="w-full rounded-3xl bg-[#2a1420]/90 border border-rose-300/20 shadow-2xl p-6 sm:p-8 mb-8 fade-in-section">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-romantic text-3xl sm:text-4xl text-rose-300">
+                    My Love, Read This Slowly...
+                </h2>
+                <span class="text-2xl">🧸</span>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base text-rose-100/90 leading-relaxed">
+                <p>
+                    I hate knowing that your tummy is cramping and hurting right now. If I were right beside you, I wouldn't let you lift a finger—I’d pull you straight into my chest, wrap my arms around your waist, and keep my warm hand resting gently over your tummy until every bit of pain fades away.
+                </p>
+
+                <p>
+                    You don’t have to act strong or pretend you’re okay today, baby. If you want to cry, curl up in a ball, or just rest quietly, I am right here for all of it. Let me pamper you, wipe your tears, and cover your forehead in soft kisses.
+                </p>
+
+                <div class="p-4 rounded-2xl bg-[#1b0c14]/90 border border-amber-400/25 text-amber-200/95 text-xs sm:text-sm font-medium">
+                    💛 <strong>Promise from your boy:</strong> Drink some warm water, stay cozy under your blanket, and tell me what cravings you want—chocolates, warm tea, or endless cuddles—because you deserve to be treated like a princess every single day.
+                </div>
+
+                <p class="font-romantic text-2xl sm:text-3xl text-rose-300 text-right pt-2">
+                    Always holding you close, <br>
+                    Yours Forever ❤️
+                </p>
+            </div>
+        </article>
+
+    </section>
+
+    <script>
+        // ========================================================
+        // 1. AMBIENT FLOATING SPARKLES & HEARTS
+        // ========================================================
+        const ambientLayer = document.getElementById('ambientLayer');
+        const ambientSymbols = ['✨', '💗', '🌙', '🧡', '🌸'];
+
+        function initAmbientLayer() {
+            const total = window.innerWidth < 640 ? 14 : 22;
+            for (let i = 0; i < total; i++) {
+                const span = document.createElement('span');
+                span.textContent = ambientSymbols[i % ambientSymbols.length];
+                span.style.position = 'absolute';
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.top = Math.random() * 100 + 'vh';
+                span.style.fontSize = (11 + Math.random() * 12) + 'px';
+                span.style.animation = `floatAmbient ${4.5 + Math.random() * 4}s ease-in-out infinite`;
+                span.style.animationDelay = `-${Math.random() * 5}s`;
+                ambientLayer.appendChild(span);
+            }
+        }
+        initAmbientLayer();
+
+        // ========================================================
+        // 2. EMOJI BURST EFFECT HELPER
+        // ========================================================
+        function triggerParticleBurst(x, y, emojis, count = 18) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'burst-emoji';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+                const dist = 65 + Math.random() * 135;
+                const dx = Math.cos(angle) * dist + 'px';
+                const dy = (Math.sin(angle) * dist - 45) + 'px';
+                const rot = (Math.random() * 80 - 40) + 'deg';
+                const sc = (0.9 + Math.random() * 0.75).toFixed(2);
+                const dur = (1.2 + Math.random() * 0.7).toFixed(2) + 's';
+
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.fontSize = (18 + Math.random() * 12) + 'px';
+                el.style.setProperty('--dx', dx);
+                el.style.setProperty('--dy', dy);
+                el.style.setProperty('--rot', rot);
+                el.style.setProperty('--sc', sc);
+                el.style.setProperty('--dur', dur);
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2000);
+            }
+        }
+
+        // ========================================================
+        // 3. INTRO SCREEN -> POCKET CARETAKER TRANSITION
+        // ========================================================
+        const introScreen = document.getElementById('introScreen');
+        const caretakerScreen = document.getElementById('caretakerScreen');
+        const careKitBox = document.getElementById('careKitBox');
+        const openCareKitBtn = document.getElementById('openCareKitBtn');
+        const resetIntroBtn = document.getElementById('resetIntroBtn');
+
+        function openCareKit(e) {
+            const rect = careKitBox.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+
+            triggerParticleBurst(cx, cy, ['❤️', '🔥', '💋', '🧸', '✨'], 26);
+
+            introScreen.style.opacity = '0';
+            introScreen.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+                caretakerScreen.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 550);
+        }
+
+        careKitBox.addEventListener('click', openCareKit);
+        openCareKitBtn.addEventListener('click', openCareKit);
+        careKitBox.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openCareKit(e);
+            }
+        });
+
+        resetIntroBtn.addEventListener('click', () => {
+            caretakerScreen.classList.add('hidden');
+            introScreen.classList.remove('hidden');
+            introScreen.style.opacity = '1';
+            introScreen.style.transform = 'scale(1)';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========================================================
+        // 4. INTERACTIVE "HOLD TO WARM YOUR TUMMY" HEATING PAD
+        // ========================================================
+        const heatingPadBtn = document.getElementById('heatingPadBtn');
+        const screenHeatOverlay = document.getElementById('screenHeatOverlay');
+        const tummyHeatCircle = document.getElementById('tummyHeatCircle');
+        const tummyRubArm = document.getElementById('tummyRubArm');
+        const comfortProgressBar = document.getElementById('comfortProgressBar');
+        const comfortPercentText = document.getElementById('comfortPercentText');
+        const milestoneText = document.getElementById('milestoneText');
+        const padLabel = document.getElementById('padLabel');
+        const padSubLabel = document.getElementById('padSubLabel');
+        const liveWhisperCaption = document.getElementById('liveWhisperCaption');
+
+        let comfortLevel = 0;
+        let isHoldingPad = false;
+        let heatInterval = null;
+        let vibrateInterval = null;
+        let lastMilestoneTriggered = 0;
+
+        const milestones = [
+            { threshold: 25, text: "25% — Take a deep breath, baby, I've got you... 🧡" },
+            { threshold: 50, text: "50% — Warming that tummy right up, rest your head on my chest... 🔥" },
+            { threshold: 75, text: "75% — Almost all better, sending you a thousand forehead kisses... 💋" },
+            { threshold: 100, text: "100% Warmed & Loved! You're my strong baby, I'm right here with you always ❤️" }
+        ];
+
+        function updateMilestoneDisplay(level) {
+            for (let i = milestones.length - 1; i >= 0; i--) {
+                if (level >= milestones[i].threshold) {
+                    milestoneText.textContent = milestones[i].text;
+                    
+                    // Trigger celebratory burst once when crossing a new milestone
+                    if (lastMilestoneTriggered < milestones[i].threshold) {
+                        lastMilestoneTriggered = milestones[i].threshold;
+                        const rect = heatingPadBtn.getBoundingClientRect();
+                        triggerParticleBurst(
+                            rect.left + rect.width / 2,
+                            rect.top,
+                            milestones[i].threshold === 100 ? ['❤️', '🔥', '💋', '🎉', '🧸'] : ['🧡', '🔥', '✨'],
+                            milestones[i].threshold === 100 ? 28 : 14
+                        );
+                    }
+                    break;
+                }
+            }
+        }
+
+        function startHeating(e) {
+            if (e && e.cancelable) e.preventDefault();
+            if (isHoldingPad) return;
+            isHoldingPad = true;
+
+            // Visual activation
+            heatingPadBtn.classList.add('active', 'from-amber-600/80', 'via-rose-600/80', 'to-amber-600/80', 'border-amber-300');
+            screenHeatOverlay.classList.add('heating-active');
+            tummyRubArm.classList.add('fast-rub');
+            tummyHeatCircle.style.opacity = '1';
+
+            padLabel.textContent = "Warming Your Tummy... 🔥";
+            padSubLabel.textContent = "Keep holding, baby... sending soothing heat";
+            liveWhisperCaption.textContent = "\"Feel my warm hand rubbing your tummy... letting all the cramps melt away.\"";
+
+            // Gentle rhythmic haptic vibration (if supported by mobile browser)
+            if (navigator.vibrate) {
+                navigator.vibrate([120, 80, 120]);
+                vibrateInterval = setInterval(() => {
+                    if (isHoldingPad && navigator.vibrate) {
+                        navigator.vibrate([120, 90, 120]);
+                    }
+                }, 650);
+            }
+
+            // Fill Comfort & Love Meter smoothly
+            heatInterval = setInterval(() => {
+                if (comfortLevel < 100) {
+                    comfortLevel = Math.min(100, comfortLevel + 1.5);
+                    const rounded = Math.round(comfortLevel);
+                    comfortProgressBar.style.width = rounded + '%';
+                    comfortPercentText.textContent = rounded + '%';
+                    updateMilestoneDisplay(rounded);
+                }
+            }, 90);
+        }
+
+        function stopHeating() {
+            if (!isHoldingPad) return;
+            isHoldingPad = false;
+
+            heatingPadBtn.classList.remove('active', 'from-amber-600/80', 'via-rose-600/80', 'to-amber-600/80', 'border-amber-300');
+            screenHeatOverlay.classList.remove('heating-active');
+            tummyRubArm.classList.remove('fast-rub');
+            tummyHeatCircle.style.opacity = comfortLevel >= 100 ? '0.85' : '0.45';
+
+            padLabel.textContent = comfortLevel >= 100 ? "Tummy Warmed! Hold Anytime for More 🔥" : "Press & Hold to Warm Your Tummy";
+            padSubLabel.textContent = "Hold your thumb here • Gentle warmth & vibration";
+
+            clearInterval(heatInterval);
+            clearInterval(vibrateInterval);
+            if (navigator.vibrate) navigator.vibrate(0);
+        }
+
+        // Mouse & Touch Event Listeners for Heating Pad
+        heatingPadBtn.addEventListener('mousedown', startHeating);
+        window.addEventListener('mouseup', stopHeating);
+
+        heatingPadBtn.addEventListener('touchstart', startHeating, { passive: false });
+        window.addEventListener('touchend', stopHeating);
+        window.addEventListener('touchcancel', stopHeating);
+
+        // ========================================================
+        // 5. INTERACTIVE CARE & CRAVING MENU ACTIONS
+        // ========================================================
+        const carePopupBox = document.getElementById('carePopupBox');
+        const carePopupText = document.getElementById('carePopupText');
+        const coupleSvg = document.getElementById('coupleSvg');
+        const sceneStatusBadge = document.getElementById('sceneStatusBadge');
+
+        const menuResponses = {
+            rub: {
+                emojis: ['🤲', '🧡', '🔥', '✨'],
+                badge: 'Rubbing Tummy 🧡',
+                whisper: '"Slow, gentle circles on your tummy... tell me where it hurts most, baby."',
+                note: '🤲 Rubbing your tummy softly in warm circles right now. Close your eyes and let your body relax—I’ve got you.'
+            },
+            kisses: {
+                emojis: ['💋', '😘', '❤️', '💕'],
+                badge: 'Forehead Kisses 💋',
+                whisper: '"Mwah! Kissing your forehead, your cheeks, and wiping every tear away."',
+                note: '😘 Sending a shower of soft forehead kisses to my favorite girl! Every kiss is taking a little bit of pain away.'
+            },
+            treats: {
+                emojis: ['🍫', '☕', '🍓', '🧸'],
+                badge: 'Treats Incoming 🍫',
+                whisper: '"Warm tea & your favorite chocolates coming right up for my princess!"',
+                note: '🍫☕ Promising to bring you all your favorite chocolates, warm tea, and cozy snacks! Just tell me what you’re craving.'
+            },
+            hug: {
+                emojis: ['🫂', '💗', '🧸', '✨'],
+                badge: 'Holding You Tight 🫂',
+                whisper: '"Pulling you right into my chest... you never have to go through pain alone."',
+                note: '🫂 Wrapping my arms tightly around you and resting my chin on your head. Stay right here in my arms as long as you need.'
+            }
+        };
+
+        function handleCareMenu(type, event) {
+            const data = menuResponses[type];
+            if (!data) return;
+
+            // Burst origin from clicked button
+            const rect = event.currentTarget.getBoundingClientRect();
+            triggerParticleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, data.emojis, 20);
+
+            // Update SVG illustration animations dynamically
+            sceneStatusBadge.textContent = data.badge;
+            liveWhisperCaption.textContent = data.whisper;
+
+            if (type === 'rub') {
+                tummyRubArm.classList.add('fast-rub');
+                tummyHeatCircle.style.opacity = '0.95';
+                setTimeout(() => {
+                    if (!isHoldingPad) {
+                        tummyRubArm.classList.remove('fast-rub');
+                        tummyHeatCircle.style.opacity = '0.5';
+                    }
+                }, 4000);
+            } else if (type === 'hug') {
+                coupleSvg.classList.remove('hug-active');
+                void coupleSvg.offsetWidth; // trigger reflow
+                coupleSvg.classList.add('hug-active');
+                screenHeatOverlay.classList.add('heating-active');
+                setTimeout(() => {
+                    if (!isHoldingPad) screenHeatOverlay.classList.remove('heating-active');
+                }, 2600);
+            } else if (type === 'kisses') {
+                // Extra burst near their foreheads on the SVG
+                const svgRect = coupleSvg.getBoundingClientRect();
+                triggerParticleBurst(svgRect.left + svgRect.width * 0.55, svgRect.top + svgRect.height * 0.38, ['💋', '❤️', '😘'], 14);
+            }
+
+            // Show sweet pop-up reassurance note
+            carePopupText.textContent = data.note;
+            carePopupBox.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
