@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kuch kehna hai aapse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#FFE9EF;color:#5A1F3A;font-family:-apple-system,system-ui,sans-serif;text-align:center;min-height:100vh;overflow-x:hidden}
+main{max-width:440px;margin:0 auto;padding:44px 22px 48px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.screen{display:none}
+.screen.on{display:block;animation:in .7s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:2rem;line-height:1.25;margin:0 0 10px}
+.sub{color:#9A4D6E;margin:0 0 26px;font-size:1.05rem}
+button{font:inherit;border:0;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.big{background:#FF5C8A;color:#fff;padding:15px 34px;font-size:1.15rem;font-weight:700}
+.big:active{transform:scale(.95)}
+#line{font-size:1.4rem;font-weight:600;line-height:1.5;min-height:150px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.fade{animation:in .8s ease-out}
+.dots{margin:14px 0 22px;display:flex;gap:8px;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:#FFC2D4}
+.dot.on{background:#FF5C8A}
+.box{width:210px;height:170px;margin:4px auto 10px;display:block;overflow:visible}
+#lid{transform-origin:100px 92px;transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.open #lid{transform:rotate(-115deg)}
+#ring{opacity:0;transform:translateY(20px);transition:all .9s .5s}
+.open #ring{opacity:1;transform:none}
+.tw{animation:tw 1.4s ease-in-out infinite}
+.tw.b{animation-delay:.5s}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+.q{font-size:1.7rem;font-weight:800;line-height:1.3;margin:6px 0 20px}
+.row{display:flex;flex-direction:column;align-items:center;gap:14px;min-height:150px}
+#yes{background:#FF5C8A;color:#fff;padding:15px 30px;font-size:1.2rem;font-weight:800;transition:transform .35s}
+#think{background:#fff;color:#9A4D6E;border:2px solid #FFC2D4;padding:10px 20px;font-size:1rem;transition:transform .35s}
+#tease{min-height:56px;margin-top:14px;font-size:1.1rem;font-weight:600}
+#end h1{font-size:2.2rem}
+.cf{position:fixed;top:-30px;font-size:1.6rem;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.tw,.screen.on,.fade{animation:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="s1" class="screen on">
+<h1 id="h1">Kuch kehna hai aapse…</h1>
+<p class="sub">Thora sa serious, thora sa cute.</p>
+<button class="big" id="go">Yes baba? 🙈</button>
+</section>
+
+<section id="s2" class="screen">
+<div id="line" class="fade"></div>
+<div class="dots" id="dots"></div>
+<button class="big" id="more">Aage sunao…</button>
+</section>
+
+<section id="s3" class="screen">
+<svg id="bx" class="box" viewBox="0 0 200 170" role="img" aria-label="A small ring box with a sparkling ring">
+<g id="ring"><circle cx="100" cy="82" r="21" fill="none" stroke="#FFD66B" stroke-width="7"/><path d="M88 58 L100 40 L112 58 L100 72Z" fill="#BFE3FB" stroke="#7FC8F8" stroke-width="2"/></g>
+<rect x="50" y="92" width="100" height="60" rx="10" fill="#FF5C8A"/>
+<rect x="50" y="92" width="100" height="14" rx="6" fill="#FF7DA3"/>
+<g id="lid"><rect x="50" y="62" width="100" height="32" rx="10" fill="#E0467A"/><rect x="50" y="62" width="100" height="10" rx="5" fill="#FF7DA3"/></g>
+<path class="tw" d="M64 36 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD66B"/>
+<path class="tw b" d="M146 30 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#FFB3C7"/>
+<path class="tw" d="M150 78 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FFD66B"/>
+</svg>
+<div id="pre"><p class="sub">Ek chhoti si cheez aapke liye…</p><button class="big" id="openbox">Kholo 🎁</button></div>
+<div id="ask" style="display:none">
+<p class="q">Kya aap hamesha ke liye meri banogi?</p>
+<div class="row"><button id="yes">Yes baba ♥</button><button id="think">Soch rahi hoon…</button></div>
+<div id="tease"></div>
+</div>
+</section>
+
+<section id="end" class="screen">
+<h1>Aap ne haan keh di!</h1>
+<p class="sub" style="font-size:1.25rem;line-height:1.5">Main aaj sab se khush insaan hoon. Aap ki har muskurahat, har chai, har hug ka main hamesha khayal rakhunga.<br><br>I love you. ♥</p>
+</section>
+
+</main>
+<script>
+(function(){
+var HER="meri jaan";
+var lines=["Jab se aap meri life mein aayi hain, sab kuch thora sa behtar lagta hai.","Aapki muskurahat meri favourite cheez hai. Aur aapke aansu mujhe sab se zyada pareshan karte hain.","Main perfect nahi hoon, lekin aapke liye roz thora behtar banna chahta hoon.","Isliye aaj ek sawaal hai, "+HER+"…"];
+var i=0;
+function $(x){return document.getElementById(x)}
+function show(id){var a=document.querySelectorAll('.screen');for(var k=0;k<a.length;k++)a[k].classList.remove('on');$(id).classList.add('on')}
+function confetti(n){var em=["♥","💖","🌸","✨","🎉","💗"];for(var k=0;k<n;k++){(function(k){setTimeout(function(){var s=document.createElement('span');s.className='cf';s.textContent=em[k%em.length];s.style.left=Math.random()*100+'vw';s.style.setProperty('--dx',((Math.random()-.5)*160)+'px');s.style.setProperty('--r',(Math.random()*720-360)+'deg');s.style.animationDuration=(2.6+Math.random()*2)+'s';document.body.appendChild(s);setTimeout(function(){s.remove()},5200)},k*60)})(k)}}
+var d=$('dots');for(var k=0;k<lines.length;k++){var s=document.createElement('span');s.className='dot';d.appendChild(s)}
+function line(){var l=$('line');l.textContent=lines[i];l.classList.remove('fade');void l.offsetWidth;l.classList.add('fade');var ds=d.children;for(var k=0;k<ds.length;k++)ds[k].className='dot'+(k<=i?' on':'');}
+$('go').addEventListener('click',function(){show('s2');line()});
+$('more').addEventListener('click',function(){
+i++;
+if(i<lines.length){line();if(i===lines.length-1)$('more').textContent='Phir…'}
+else{show('s3')}
+});
+$('openbox').addEventListener('click',function(){
+$('bx').classList.add('open');
+$('openbox').disabled=true;
+setTimeout(function(){$('pre').style.display='none';$('ask').style.display='block';$('ask').classList.add('fade')},1700);
+});
+var taps=0,rep=["Hmm? Itni jaldi? Main intezaar kar lunga. 😏","Soch lo, soch lo. Mere paas chai bhi hai. ☕","Yeh sharmati hui shakal aur bhi pyari hai.","Main kahin nahi ja raha. Aap ka time, aap ki marzi. ♥","Okay okay, ab Yes dabane ka mann ho raha hoga na? 🙈"];
+$('think').addEventListener('click',function(){
+taps++;
+$('tease').textContent=rep[(taps-1)%rep.length];
+$('yes').style.transform='scale('+Math.min(1.7,1+taps*.14)+')';
+$('yes').style.marginBottom=Math.min(28,taps*6)+'px';
+$('think').style.transform='scale('+Math.max(.65,1-taps*.07)+')';
+if(taps>=5){$('think').textContent='Okay… Yes 🙈'}
+if(taps>=6){$('yes').click()}
+});
+$('yes').addEventListener('click',function(){
+show('end');confetti(50);setTimeout(function(){confetti(30)},1800);
+});
+})();
+</script>
+</body>
+</html>
