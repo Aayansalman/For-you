@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hug time</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#FFE9EF;color:#5A1F3A;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:24px 16px 40px}
+h1{font-size:1.9rem;margin:6px 0}
+p{margin:4px 0;color:#9A4D6E}
+#wrap{max-width:440px;margin:0 auto;overflow:hidden;border-radius:28px}
+svg{display:block;width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-origin:50% 50%}
+svg.zoom{transform:scale(1.55)}
+#hit{cursor:pointer}
+.go .rub{animation:rub .6s ease-in-out 3}
+@keyframes rub{0%{transform:translate(0,0)}25%{transform:translate(10px,-10px)}50%{transform:translate(0,-18px)}75%{transform:translate(-10px,-8px)}100%{transform:translate(0,0)}}
+.h{font-size:20px;fill:#FF5C8A;pointer-events:none;animation:up 1.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-80px);opacity:0}}
+.tearwrap{animation:drip 2.4s ease-in infinite}
+@keyframes drip{0%{transform:translateY(-2px)}70%{transform:translateY(5px)}100%{transform:translateY(5px)}}
+#m{font-size:1.25rem;font-weight:600;min-height:56px;margin-top:10px;padding:0 8px}
+.bar{width:260px;height:16px;border-radius:99px;background:#FFC2D4;margin:8px auto;overflow:hidden}
+#fill{height:100%;width:100%;background:#FF5C8A;border-radius:99px;transition:width .6s}
+</style>
+</head>
+<body>
+<h1>Hug time</h1>
+<p>Tap her to get your back rubs</p>
+
+<div id="wrap">
+<svg id="s" viewBox="0 0 360 300" role="img" aria-label="Two cartoon people hugging, one with a small tear in her eye">
+<rect x="14" y="14" width="332" height="272" rx="28" fill="#FFFFFF" stroke="#FFC2D4" stroke-width="4"/>
+
+<rect x="36" y="172" width="150" height="104" rx="40" fill="#2B2B3A"/>
+<g transform="rotate(8 120 120)">
+<circle cx="120" cy="112" r="34" fill="#E7B28F"/>
+<path d="M86 106 A34 34 0 0 1 154 106 Z" fill="#33344A"/>
+<rect x="138" y="98" width="36" height="9" rx="4" fill="#33344A"/>
+<circle cx="108" cy="116" r="3" fill="#2B2B3A"/><circle cx="130" cy="116" r="3" fill="#2B2B3A"/>
+<path d="M110 130 Q120 138 130 130" fill="none" stroke="#B5533C" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<rect x="196" y="120" width="80" height="96" rx="30" fill="#3A2420"/>
+<ellipse cx="236" cy="124" rx="46" ry="46" fill="#3A2420"/>
+<rect x="176" y="172" width="150" height="104" rx="40" fill="#E8B4C8"/>
+<g transform="rotate(-8 236 120)">
+<circle cx="236" cy="114" r="31" fill="#F6CDB0"/>
+<path d="M205 108 C207 80 265 80 267 108 C253 95 221 95 205 108Z" fill="#3A2420"/>
+<g id="eo">
+<circle cx="226" cy="118" r="3.2" fill="#2B2B3A"/><circle cx="246" cy="118" r="3.2" fill="#2B2B3A"/>
+<circle cx="227.2" cy="116.8" r="1.1" fill="#fff"/><circle cx="247.2" cy="116.8" r="1.1" fill="#fff"/>
+<path d="M220 109 Q226 106 232 110" fill="none" stroke="#3A2420" stroke-width="2" stroke-linecap="round"/>
+<path d="M240 110 Q246 106 252 109" fill="none" stroke="#3A2420" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g id="ec" style="display:none">
+<path d="M220 118 Q226 112 232 118" fill="none" stroke="#2B2B3A" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M240 118 Q246 112 252 118" fill="none" stroke="#2B2B3A" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="218" cy="128" r="5" fill="#FF9DBB" opacity=".8"/><circle cx="254" cy="128" r="5" fill="#FF9DBB" opacity=".8"/>
+</g>
+<g id="tear" class="tearwrap"><path d="M225 124 Q220 132 225 136 Q230 132 225 124Z" fill="#7FC8F8"/><ellipse cx="224" cy="132" rx="1.2" ry="1.8" fill="#fff" opacity=".8"/></g>
+<path id="ms" d="M229 134 Q236 130 243 134" fill="none" stroke="#C2405F" stroke-width="2.5" stroke-linecap="round"/>
+<path id="mh" d="M229 131 Q236 140 243 131" fill="none" stroke="#C2405F" stroke-width="2.5" stroke-linecap="round" style="display:none"/>
+</g>
+
+<path d="M206 196 Q160 240 110 228" fill="none" stroke="#E8B4C8" stroke-width="22" stroke-linecap="round"/>
+<circle cx="106" cy="228" r="11" fill="#F6CDB0"/>
+
+<path
