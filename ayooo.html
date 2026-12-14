@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Don't Cry, My Love ❤️ — 3D Clay Comfort Sanctuary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans for sleek modern glass UI & Caveat for warm handwritten notes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================================
+           MODERN 3D CLAY & VELVETY TWILIGHT GLASSMORPHISM THEME
+           ======================================================== */
+        :root {
+            --bg-deep-plum: #130916;
+            --bg-mid-plum: #241028;
+            --glass-surface: rgba(43, 21, 48, 0.58);
+            --glass-border: rgba(255, 214, 230, 0.18);
+            --rose-gold: #f6b2c6;
+            --warm-amber: #ffaa6c;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 50% 8%, #36173b 0%, #1c0c20 52%, #0e0511 100%);
+            color: #fff6f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-handwritten {
+            font-family: 'Caveat', cursive;
+        }
+
+        .no-select {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* Sleek 3D Frosted Glass Card */
+        .clay-glass {
+            background: linear-gradient(145deg, rgba(56, 27, 62, 0.65) 0%, rgba(30, 14, 34, 0.78) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 220, 235, 0.2);
+            box-shadow: 
+                0 24px 48px -12px rgba(7, 2, 10, 0.75),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22),
+                inset 0 -8px 20px rgba(18, 6, 22, 0.45);
+        }
+
+        /* ========================================================
+           3D BOKEH ORBS & AMBIENT WARMTH OVERLAY
+           ======================================================== */
+        @keyframes bokehFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(12px, -24px, 0) scale(1.08); }
+        }
+
+        .bokeh-orb {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            filter: blur(18px);
+            animation: bokehFloat var(--dur, 8s) infinite ease-in-out;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Fullscreen Warm Amber-Rose Relief Glow */
+        #ambientHeatOverlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 45%, rgba(255, 165, 102, 0.26) 0%, rgba(244, 114, 182, 0.16) 52%, transparent 85%);
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            z-index: 25;
+        }
+
+        #ambientHeatOverlay.active {
+            opacity: 1;
+            animation: heatThrob 1.8s infinite ease-in-out;
+        }
+
+        @keyframes heatThrob {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+
+        /* ========================================================
+           3D CLAY CHARACTER MOTION & INTERACTIVE STATES
+           ======================================================== */
+        @keyframes clayBreath {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-2.5px) scale(1.012); }
+        }
+
+        @keyframes boyLeanComfort {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            50% { transform: translate(6px, 2px) rotate(2.5deg); }
+        }
+
+        @keyframes boyKissLean {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            45%, 60% { transform: translate(18px, 6px) rotate(7deg); }
+        }
+
+        @keyframes clayBackRub {
+            0%   { transform: translate(0px, 0px) rotate(0deg); }
+            25%  { transform: translate(7px, -5px) rotate(-3.5deg); }
+            50%  { transform: translate(11px, 2px) rotate(0deg); }
+            75%  { transform: translate(5px, 6px) rotate(3.5deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
+        @keyframes clayTearSlide {
+            0%   { transform: translateY(0px) scale(0.75); opacity: 0; }
+            25%  { opacity: 0.95; }
+            85%  { transform: translateY(15px) scale(1); opacity: 0.9; }
+            100% { transform: translateY(19px) scale(0.5); opacity: 0; }
+        }
+
+        @keyframes heartCushionGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 145, 90, 0.55)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(255, 145, 90, 0.95)); }
+        }
+
+        @keyframes glassBubbleBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes hugEmbraceSqueeze {
+            0%, 100% { transform: scale(1); }
+            40% { transform: scale(1.04) translateY(-2px); }
+        }
+
+        .clay-girl {
+            transform-origin: 260px 235px;
+            animation: clayBreath 4.2s infinite ease-in-out;
+        }
+
+        .clay-boy {
+            transform-origin: 145px 235px;
+            animation: boyLeanComfort 3.8s infinite ease-in-out;
+        }
+
+        .clay-boy.kissing-pose {
+            animation: boyKissLean 2.2s ease-in-out 1;
+        }
+
+        .clay-rub-arm {
+            transform-origin: 238px 175px;
+            animation: clayBackRub 2.5s infinite ease-in-out;
+        }
+
+        .clay-rub-arm.fast-rub {
+            animation-duration: 0.95s;
+        }
+
+        .clay-tear {
+            animation: clayTearSlide 2.8s infinite ease-in;
+            transition: opacity 0.4s ease;
+        }
+
+        .tears-wiped .clay-tear {
+            opacity: 0 !important;
+            animation: none !important;
+        }
+
+        .heart-cushion {
+            transform-origin: 260px 206px;
+            animation: heartCushionGlow 2.6s infinite ease-in-out;
+        }
+
+        .couple-hug-squeeze {
+            animation: hugEmbraceSqueeze 1.4s ease-in-out 2;
+        }
+
+        .speech-glass-bob {
+            animation: glassBubbleBob 3.4s infinite ease-in-out;
+        }
+
+        /* ========================================================
+           TACTILE 3D PRESS & HOLD PAD + PARTICLE BURSTS
+           ======================================================== */
+        .tactile-pad {
+            background: linear-gradient(145deg, #5e2445 0%, #3d152c 100%);
+            box-shadow: 
+                0 12px 24px rgba(10, 3, 14, 0.65),
+                inset 0 2px 3px rgba(255, 225, 238, 0.35),
+                inset 0 -4px 10px rgba(20, 5, 15, 0.6);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .tactile-pad.holding {
+            transform: scale(0.96);
+            background: linear-gradient(145deg, #8a3357 0%, #591d3b 100%);
+            box-shadow: 
+                0 0 32px rgba(255, 165, 102, 0.55),
+                inset 0 2px 6px rgba(255, 240, 245, 0.45);
+        }
+
+        @keyframes padWave {
+            0% { transform: scale(0.96); opacity: 0.75; }
+            100% { transform: scale(1.36); opacity: 0; }
+        }
+
+        .wave-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 2px solid rgba(255, 185, 140, 0.7);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .tactile-pad.holding .wave-1 { animation: padWave 1.4s infinite ease-out; }
+        .tactile-pad.holding .wave-2 { animation: padWave 1.4s infinite ease-out 0.7s; }
+
+        .burst-spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+            animation: sparkFly var(--dur, 1.5s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes sparkFly {
+            0% {
+                transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+                opacity: 1;
+            }
+            75% { opacity: 1; }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--sc, 1.2)) rotate(var(--rot, 18deg));
+                opacity: 0;
+            }
+        }
+
+        .fade-slide-up {
+            animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-pink-400/30 selection:text-pink-100">
+
+    <!-- Warm Amber-Rose Relief Glow Overlay -->
+    <div id="ambientHeatOverlay"></div>
+
+    <!-- Drifting 3D Bokeh Orbs Background -->
+    <div id="bokehContainer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- ========================================================
+         STAGE 1: FROSTED-GLASS INTRO SCREEN
+         ======================================================== -->
+    <main id="introScreen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-10 transition-all duration-700">
+        
+        <div class="clay-glass w-full max-w-md rounded-[34px] p-7 sm:p-9 text-center relative overflow-hidden">
+            <!-- Top Gloss Rim Highlight -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-pink-200/50 to-transparent"></div>
+
+            <!-- 3D Glossy Clay Heart Emblem -->
+            <div class="mx-auto mb-6 w-24 h-24 rounded-3xl bg-gradient-to-br from-rose-400/25 to-amber-300/15 border border-pink-200/30 flex items-center justify-center shadow-inner relative">
+                <svg class="w-14 h-14 drop-shadow-[0_8px_14px_rgba(244,63,94,0.45)]" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                        <radialGradient id="introHeart3D" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ff9ebb"/>
+                            <stop offset="45%" stop-color="#f43f5e"/>
+                            <stop offset="100%" stop-color="#881337"/>
+                        </radialGradient>
+                    </defs>
+                    <path d="M32 55C32 55 8 39.5 8 22.5C8 14.5 14.5 8.5 22 8.5C26.8 8.5 30.6 11 32 14.2C33.4 11 37.2 8.5 42 8.5C49.5 8.5 56 14.5 56 22.5C56 39.5 32 55 32 55Z" fill="url(#introHeart3D)"/>
+                    <!-- Specular 3D Toy Shine -->
+                    <ellipse cx="20" cy="18" rx="5.5" ry="3" transform="rotate(-32 20 18)" fill="#ffffff" opacity="0.65"/>
+                </svg>
+                <span class="absolute -bottom-2 bg-amber-400/90 text-[#230b18] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow">
+                    Cozy Care
+                </span>
+            </div>
+
+            <!-- Gentle Intro Copy -->
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-pink-100 mb-3 leading-snug">
+                Hey sleepyhead...
+            </h1>
+
+            <p class="text-sm sm:text-base text-rose-100/85 leading-relaxed mb-8 font-medium">
+                I know you're tired &amp; hurting right now. <br>
+                <span class="text-amber-200 font-bold">Will you open this for me?</span>
+            </p>
+
+            <!-- Tactile Glowing Open Button -->
+            <button id="openComfortBtn" class="tactile-pad w-full py-4 px-6 rounded-full text-pink-50 font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer hover:brightness-110 active:scale-95">
+                <span>Open My Comfort Space</span>
+                <span class="text-xl">✨</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================================
+         STAGE 2: 3D CLAY CHIBI COUPLE & INTERACTIVE COMFORT SUITE
+         ======================================================== -->
+    <section id="comfortStage" class="hidden relative z-10 min-h-screen py-5 px-4 sm:px-6 max-w-lg mx-auto flex flex-col items-center">
+        
+        <!-- Top Minimal Pill Bar -->
+        <div class="w-full flex items-center justify-between mb-4 px-1 fade-slide-up">
+            <div class="clay-glass px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold text-pink-200">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>3D Comfort Sanctuary</span>
+            </div>
+            <button id="backToIntroBtn" class="clay-glass px-3 py-1.5 rounded-full text-xs font-semibold text-rose-200/85 hover:text-white transition">
+                Intro ↺
+            </button>
+        </div>
+
+        <!-- ====================================================
+             1. 3D CLAY / PIXAR-STYLE CHIBI COUPLE STAGE
+             ==================================================== -->
+        <div id="claySceneCard" class="clay-glass w-full rounded-[32px] p-4 sm:p-5 mb-5 relative overflow-hidden fade-slide-up">
+            
+            <!-- Top Scene Hint -->
+            <div class="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-pink-200/80 mb-1 px-1">
+                <span id="liveSceneCaption">Rubbing your back in warm circles...</span>
+                <span class="text-amber-200/90">Tap us ✨</span>
+            </div>
+
+            <!-- Frosted Glass Floating Speech Bubble Above Boy -->
+            <div class="speech-glass-bob relative z-20 mx-auto mt-1 mb-1 w-fit max-w-[88%] px-4 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-pink-200/35 shadow-[0_10px_25px_rgba(0,0,0,0.35)] text-center">
+                <p id="speechBubbleText" class="text-xs sm:text-sm font-bold text-pink-50 tracking-wide">
+                    "Don't cry, my love..."
+                </p>
+                <!-- Glass Bubble Pointer -->
+                <div class="w-3 h-3 bg-white/15 border-r border-b border-pink-200/35 rotate-45 mx-auto -mb-3.5 mt-0.5"></div>
+            </div>
+
+            <!-- Interactive 3D-Shaded Volumetric SVG Couple -->
+            <div id="interactiveCoupleArea" role="button" tabindex="0" aria-label="Tap couple for extra sparkles and love" class="w-full max-w-md mx-auto cursor-pointer select-none">
+                <svg id="clayCoupleSvg" viewBox="0 0 400 260" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- 3D Drop Shadow & Rim Glow Filters -->
+                        <filter id="claySoftShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0b030e" flood-opacity="0.65"/>
+                        </filter>
+
+                        <filter id="warmCushionGlow" x="-40%" y="-40%" width="180%" height="180%">
+                            <feGaussianBlur stdDeviation="8" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+
+                        <!-- 3D Subsurface Skin Gradients -->
+                        <radialGradient id="boySkin3D" cx="38%" cy="32%" r="68%">
+                            <stop offset="0%" stop-color="#f7cfa9"/>
+                            <stop offset="55%" stop-color="#dfa379"/>
+                            <stop offset="100%" stop-color="#a86d48"/>
+                        </radialGradient>
+
+                        <radialGradient id="girlSkin3D" cx="38%" cy="30%" r="68%">
+                            <stop offset="0%" stop-color="#fff0e6"/>
+                            <stop offset="58%" stop-color="#f5cbb7"/>
+                            <stop offset="100%" stop-color="#c9937d"/>
+                        </radialGradient>
+
+                        <!-- 3D Glossy Hair & Cap Gradients -->
+                        <radialGradient id="silkyHair3D" cx="35%" cy="22%" r="75%">
+                            <stop offset="0%" stop-color="#433846"/>
+                            <stop offset="35%" stop-color="#1e1721"/>
+                            <stop offset="100%" stop-color="#0c080e"/>
+                        </radialGradient>
+
+                        <radialGradient id="blackCap3D" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#48454f"/>
+                            <stop offset="48%" stop-color="#1d1b21"/>
+                            <stop offset="100%" stop-color="#09080b"/>
+                        </radialGradient>
+
+                        <!-- 3D Clothing Gradients -->
+                        <linearGradient id="boyBlackTee3D" x1="20%" y1="0%" x2="85%" y2="100%">
+                            <stop offset="0%" stop-color="#3a3740"/>
+                            <stop offset="50%" stop-color="#1a181e"/>
+                            <stop offset="100%" stop-color="#0a090c"/>
+                        </linearGradient>
+
+                        <linearGradient id="girlPastelSweater3D" x1="20%" y1="0%" x2="85%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe0ec"/>
+                            <stop offset="52%" stop-color="#f5a3c4"/>
+                            <stop offset="100%" stop-color="#b85b84"/>
+                        </linearGradient>
+
+                        <!-- 3D Heart Cushion Gradient -->
+                        <radialGradient id="cushionHeart3D" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffd1a8"/>
+                            <stop offset="45%" stop-color="#ff866b"/>
+                            <stop offset="100%" stop-color="#be2e52"/>
+                        </radialGradient>
+
+                        <!-- Rosy Cheek Subsurface Blush -->
+                        <radialGradient id="clayBlush3D" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.8"/>
+                            <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+                        </radialGradient>
+
+                        <!-- Glossy Water Teardrop Gradient -->
+                        <radialGradient id="tearDrop3D" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="45%" stop-color="#bae6fd"/>
+                            <stop offset="100%" stop-color="#38bdf8"/>
+                        </radialGradient>
+
+                        <!-- Silver Chain & Watch Metal -->
+                        <linearGradient id="silverShine" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#cbd5e1"/>
+                            <stop offset="50%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#94a3b8"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Soft Twilight Cloud Lounge Base -->
+                    <ellipse cx="205" cy="246" rx="165" ry="15" fill="#09030c" opacity="0.75"/>
+                    <ellipse cx="205" cy="242" rx="142" ry="11" fill="#3a1b42" opacity="0.5"/>
+
+                    <!-- ============================================
+                         3D CLAY CHIBI GIRL (RIGHT)
+                         ============================================ -->
+                    <g id="clayGirlGroup" class="clay-girl" filter="url(#claySoftShadow)">
+                        <!-- Long Silky Dark Hair (Back Volumetric Layer) -->
+                        <path d="M212 135 C202 82, 240 65, 278 76 C312 86, 322 142, 314 218 C288 228, 222 226, 208 212 Z" fill="url(#silkyHair3D)"/>
+                        <!-- Silky Hair Rim Highlight -->
+                        <path d="M236 74 Q264 68 292 84" fill="none" stroke="#a78bfa" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Cozy Oversized Pastel Sweater Body -->
+                        <path d="M218 242 C220 192, 236 174, 260 174 C284 174, 300 192, 302 242 Z" fill="url(#girlPastelSweater3D)"/>
+                        <!-- Knit Sweater Collar -->
+                        <path d="M242 176 Q260 190 278 176" fill="none" stroke="#ffd6e7" stroke-width="4.5" stroke-linecap="round"/>
+
+                        <!-- Girl Curled Arm Holding Warm Heart-Cushion Over Tummy -->
+                        <path d="M292 188 Q298 206 276 210" fill="none" stroke="url(#girlPastelSweater3D)" stroke-width="14" stroke-linecap="round"/>
+                        <circle cx="274" cy="210" r="7" fill="url(#girlSkin3D)"/>
+
+                        <!-- Glowing 3D Heart Cushion on Her Tummy -->
+                        <g class="heart-cushion" filter="url(#warmCushionGlow)">
+                            <path d="M260 225 C260 225, 241 213, 241 200 C241 193, 246 189, 252 189 C256 189, 259 191, 260 194 C261 191, 264 189, 268 189 C274 189, 279 193, 279 200 C279 213, 260 225, 260 225 Z" fill="url(#cushionHeart3D)"/>
+                            <!-- Specular Highlight on Heart Cushion -->
+                            <ellipse cx="250" cy="196" rx="4" ry="2.2" transform="rotate(-30 250 196)" fill="#ffffff" opacity="0.65"/>
+                        </g>
+
+                        <!-- 3D Volumetric Chibi Girl Head -->
+                        <circle cx="258" cy="134" r="43" fill="url(#girlSkin3D)"/>
+
+                        <!-- Girl Silky Front Bangs & Side Locks -->
+                        <path d="M215 135 C215 90, 244 77, 278 88 C297 95, 302 120, 298 145 C290 120, 275 104, 254 102 C233 101, 222 116, 215 135 Z" fill="url(#silkyHair3D)"/>
+                        <!-- Glossy Hair Arc Highlight -->
+                        <path d="M232 94 Q256 87 278 97" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- Girl Soft Eyebrows -->
+                        <path d="M227 121 Q235 116 243 122" fill="none" stroke="#241b26" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M255 122 Q263 116 271 121" fill="none" stroke="#241b26" stroke-width="2.6" stroke-linecap="round"/>
+
+                        <!-- Girl Glossy Pixar-Style Eyes -->
+                        <g id="girlEyesOpen">
+                            <!-- Left Eye -->
+                            <circle cx="236" cy="133" r="7.5" fill="#18121c"/>
+                            <circle cx="236" cy="134.5" r="5" fill="#3b2645"/>
+                            <circle cx="233.2" cy="130" r="3" fill="#ffffff"/>
+                            <circle cx="238.8" cy="136" r="1.4" fill="#ffffff"/>
+                            <!-- Right Eye -->
+                            <circle cx="262" cy="133" r="7.5" fill="#18121c"/>
+                            <circle cx="262" cy="134.5" r="5" fill="#3b2645"/>
+                            <circle cx="259.2" cy="130" r="3" fill="#ffffff"/>
+                            <circle cx="264.8" cy="136" r="1.4" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Girl Happy Closed Eyes (Revealed when tears are wiped!) -->
+                        <g id="girlEyesHappy" opacity="0">
+                            <path d="M228 134 Q236 127 244 134" fill="none" stroke="#241b26" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M254 134 Q262 127 270 134" fill="none" stroke="#241b26" stroke-width="2.8" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Animated 3D Glossy Teardrops -->
+                        <path class="clay-tear" d="M230 142 C230 142, 224 150, 230 155 C236 150, 230 142, 230 142 Z" fill="url(#tearDrop3D)"/>
+                        <path class="clay-tear" style="animation-delay: 1.1s;" d="M268 142 C268 142, 262 150, 268 155 C274 150, 268 142, 268 142 Z" fill="url(#tearDrop3D)"/>
+
+                        <!-- Soft Subsurface Cheek Blush -->
+                        <ellipse cx="225" cy="146" rx="10" ry="6" fill="url(#clayBlush3D)"/>
+                        <ellipse cx="273" cy="146" rx="10" ry="6" fill="url(#clayBlush3D)"/>
+
+                        <!-- Girl Expression Mouth (Switches from teary pout to soft sleepy smile) -->
+                        <path id="girlMouthSad" d="M244 154 Q249 158 254 154" fill="none" stroke="#d9386a" stroke-width="2.6" stroke-linecap="round"/>
+                        <path id="girlMouthSmile" opacity="0" d="M242 152 Q249 159 256 152" fill="none" stroke="#d9386a" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- ============================================
+                         3D CLAY CHIBI BOY (LEFT)
+                         ============================================ -->
+                    <g id="clayBoyGroup" class="clay-boy" filter="url(#claySoftShadow)">
+                        <!-- Oversized 3D Black Tee -->
+                        <path d="M96 242 C98 190, 116 172, 146 172 C176 172, 194 190, 196 242 Z" fill="url(#boyBlackTee3D)"/>
+
+                        <!-- Thin Metallic Silver Chain Necklace -->
+                        <path d="M131 176 Q146 200 163 176" fill="none" stroke="url(#silverShine)" stroke-width="2.6" stroke-linecap="round"/>
+
+                        <!-- 3D Volumetric Chibi Boy Head -->
+                        <circle cx="148" cy="130" r="42" fill="url(#boySkin3D)"/>
+
+                        <!-- Short Tapered Hair Fade -->
+                        <path d="M106 130 C105 110, 114 96, 130 92 L130 114 C118 118, 111 124, 106 130 Z" fill="url(#silkyHair3D)"/>
+
+                        <!-- 3D Sculpted Backwards Black Snapback Cap -->
+                        <path d="M109 118 C111 84, 138 74, 167 78 C184 81, 192 97, 190 114 Z" fill="url(#blackCap3D)"/>
+                        <!-- Cap Crown Rim Gloss -->
+                        <path d="M126 84 Q152 78 176 88" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Backwards Curved Brim -->
+                        <path d="M111 112 L80 118 C75 119, 76 125, 82 125 L113 120 Z" fill="#121014"/>
+                        <!-- Snapback Strap & Metallic Silver Buckle -->
+                        <rect x="104" y="109" width="17" height="5" rx="2.5" fill="#2c2933"/>
+                        <rect x="109" y="108.5" width="5.5" height="6" rx="1.2" fill="url(#silverShine)"/>
+
+                        <!-- Boy Caring Eyebrows -->
+                        <path d="M150 119 Q158 114 166 119" fill="none" stroke="#1e1721" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M170 119 Q177 115 184 120" fill="none" stroke="#1e1721" stroke-width="3.2" stroke-linecap="round"/>
+
+                        <!-- Boy Soft Glossy Eyes -->
+                        <circle cx="157" cy="130" r="6" fill="#18121c"/>
+                        <circle cx="155" cy="127.8" r="2.3" fill="#ffffff"/>
+
+                        <circle cx="176" cy="130" r="6" fill="#18121c"/>
+                        <circle cx="174" cy="127.8" r="2.3" fill="#ffffff"/>
+
+                        <!-- Subtle Warm Subsurface Cheek Glow -->
+                        <ellipse cx="166" cy="141" rx="8" ry="4.5" fill="url(#clayBlush3D)" opacity="0.45"/>
+
+                        <!-- Boy Gentle Reassuring Smile -->
+                        <path d="M161 145 Q167 151 173 145" fill="none" stroke="#b83258" stroke-width="2.7" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- ============================================
+                         BOY'S 3D ARM & BROWN LEATHER STRAP WATCH
+                         RUBBING HER BACK IN SMOOTH CIRCLES
+                         ============================================ -->
+                    <g id="clayRubArm" class="clay-rub-arm" filter="url(#claySoftShadow)">
+                        <!-- Oversized Black Tee Sleeve -->
+                        <path d="M168 194 Q194 190 216 186" fill="none" stroke="url(#boyBlackTee3D)" stroke-width="16" stroke-linecap="round"/>
+                        <!-- 3D Forearm -->
+                        <path d="M214 186 Q232 182 246 182" fill="none" stroke="url(#boySkin3D)" stroke-width="12.5" stroke-linecap="round"/>
+                        <!-- Brown Leather Strap & Rose-Gold Bezel Watch -->
+                        <line x1="224" y1="175" x2="224" y2="190" stroke="#78350f" stroke-width="6.5" stroke-linecap="round"/>
+                        <circle cx="224" cy="182.5" r="6.5" fill="#18181b" stroke="#f59e0b" stroke-width="1.8"/>
+                        <circle cx="222.5" cy="181" r="1.5" fill="#ffffff" opacity="0.55"/>
+                        <!-- Soft 3D Clay Hand Rubbing Her Back -->
+                        <circle cx="249" cy="182" r="10" fill="url(#boySkin3D)"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             2. "PRESS & HOLD TO RUB MY BACK" WARM GLASS PAD
+             ==================================================== -->
+        <div class="clay-glass w-full rounded-[30px] p-5 mb-5 fade-slide-up">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 flex items-center gap-1.5">
+                    <span>✨</span>
+                    <span>Comfort &amp; Relief Meter</span>
+                </span>
+                <span id="reliefPercent" class="text-sm font-extrabold text-pink-200">0%</span>
+            </div>
+
+            <!-- Sleek Progress Track -->
+            <div class="w-full h-3.5 rounded-full bg-black/40 border border-pink-200/15 overflow-hidden p-0.5 mb-3">
+                <div id="reliefBar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-pink-400 to-amber-300 shadow-[0_0_12px_rgba(255,170,108,0.65)] transition-all duration-150" style="width: 0%;"></div>
+            </div>
+
+            <p id="milestoneWhisper" class="text-center text-xs sm:text-sm font-semibold text-pink-100/90 mb-4 min-h-[38px] flex items-center justify-center">
+                Press and hold below while I rub your back in slow, warm circles...
+            </p>
+
+            <!-- Tactile 3D Hold Button -->
+            <div class="flex justify-center">
+                <button id="holdBackRubBtn" type="button" class="tactile-pad no-select relative w-full sm:w-80 py-4 px-6 rounded-full text-pink-50 font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
+                    <span class="wave-ring wave-1"></span>
+                    <span class="wave-ring wave-2"></span>
+                    <span class="text-2xl pointer-events-none">🤲</span>
+                    <span id="holdPadText" class="pointer-events-none">Press &amp; Hold to Rub My Back</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             3. MODERN PILL ACTION BAR (4 ONE-TAP ACTIONS)
+             ==================================================== -->
+        <div class="clay-glass w-full rounded-[30px] p-5 mb-5 fade-slide-up">
+            <h2 class="text-center text-xs font-extrabold uppercase tracking-widest text-rose-200/80 mb-3.5">
+                Instant Care Actions 💕
+            </h2>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="triggerPillAction('backrubs', event)" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-pink-200/25 shadow-md active:scale-95 transition-all">
+                    <span class="text-xl">🤲</span>
+                    <span class="font-bold text-xs sm:text-sm text-pink-100">Back Rubs</span>
+                </button>
+
+                <button onclick="triggerPillAction('wipetears', event)" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-sky-200/25 shadow-md active:scale-95 transition-all">
+                    <span class="text-xl">🥺</span>
+                    <span class="font-bold text-xs sm:text-sm text-sky-100">Wipe Tears</span>
+                </button>
+
+                <button onclick="triggerPillAction('kiss', event)" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-rose-200/25 shadow-md active:scale-95 transition-all">
+                    <span class="text-xl">💋</span>
+                    <span class="font-bold text-xs sm:text-sm text-rose-100">Forehead Kiss</span>
+                </button>
+
+                <button onclick="triggerPillAction('hug', event)" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/25 shadow-md active:scale-95 transition-all">
+                    <span class="text-xl">🫂</span>
+                    <span class="font-bold text-xs sm:text-sm text-amber-100">Warm Hug</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             4. HANDWRITTEN COMFORT LOVE NOTE CARD
+             ==================================================== -->
+        <article class="clay-glass w-full rounded-[32px] p-6 sm:p-7 mb-8 relative overflow-hidden fade-slide-up">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="font-handwritten text-3xl sm:text-4xl text-pink-200">
+                    For My Favorite Girl,
+                </h2>
+                <span class="text-2xl">🧸</span>
+            </div>
+
+            <div class="space-y-3.5 text-sm sm:text-[15px] text-rose-100/90 leading-relaxed">
+                <p>
+                    I hate knowing your tummy and back are aching today. Whenever everything feels heavy and you just want to curl up and cry, remember you never have to go through it alone.
+                </p>
+                <p>
+                    Drink a sip of something warm, hug your pillow tight, and let me take care of everything tonight. Rest your sleepy eyes, my love—I’m right here rubbing your back and kissing your forehead until all the pain fades away.
+                </p>
+                <p class="font-handwritten text-2xl sm:text-3xl text-amber-200 text-right pt-1">
+                    Forever yours, always holding you close ❤️
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <script>
+        // ========================================================
+        // 1. GENERATE DRIFTING 3D BOKEH HEARTS & ORBS
+        // ========================================================
+        const bokehContainer = document.getElementById('bokehContainer');
+        const bokehColors = [
+            'rgba(244, 114, 182, 0.22)',
+            'rgba(255, 170, 108, 0.18)',
+            'rgba(192, 132, 252, 0.18)'
+        ];
+
+        for (let i = 0; i < 10; i++) {
+            const orb = document.createElement('div');
+            orb.className = 'bokeh-orb';
+            const size = 70 + Math.random() * 110;
+            orb.style.width = size + 'px';
+            orb.style.height = size + 'px';
+            orb.style.left = (Math.random() * 100) + 'vw';
+            orb.style.top = (Math.random() * 100) + 'vh';
+            orb.style.background = bokehColors[i % bokehColors.length];
+            orb.style.setProperty('--dur', (7 + Math.random() * 5) + 's');
+            orb.style.setProperty('--delay', (-Math.random() * 6) + 's');
+            bokehContainer.appendChild(orb);
+        }
+
+        // ========================================================
+        // 2. 3D PARTICLE BURST HELPER
+        // ========================================================
+        function spawnClayBurst(x, y, emojis, count = 16) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'burst-spark';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+                const dist = 50 + Math.random() * 115;
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.fontSize = (16 + Math.random() * 12) + 'px';
+                el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--ty', (Math.sin(angle) * dist - 35) + 'px');
+                el.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+                el.style.setProperty('--sc', (0.9 + Math.random() * 0.7).toFixed(2));
+                el.style.setProperty('--dur', (1.15 + Math.random() * 0.65).toFixed(2) + 's');
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1850);
+            }
+        }
+
+        // ========================================================
+        // 3. INTRO SCREEN -> COMFORT STAGE TRANSITION
+        // ========================================================
+        const introScreen = document.getElementById('introScreen');
+        const comfortStage = document.getElementById('comfortStage');
+        const openComfortBtn = document.getElementById('openComfortBtn');
+        const backToIntroBtn = document.getElementById('backToIntroBtn');
+
+        openComfortBtn.addEventListener('click', () => {
+            const rect = openComfortBtn.getBoundingClientRect();
+            spawnClayBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ['💗', '✨', '🧸', '💋'], 24);
+
+            introScreen.style.opacity = '0';
+            introScreen.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+                comfortStage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 480);
+        });
+
+        backToIntroBtn.addEventListener('click', () => {
+            comfortStage.classList.add('hidden');
+            introScreen.classList.remove('hidden');
+            introScreen.style.opacity = '1';
+            introScreen.style.transform = 'scale(1)';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========================================================
+        // 4. TAP ON 3D CHIBI COUPLE FOR SPARKLES & RUB SPEED BOOST
+        // ========================================================
+        const interactiveCoupleArea = document.getElementById('interactiveCoupleArea');
+        const clayRubArm = document.getElementById('clayRubArm');
+        const speechBubbleText = document.getElementById('speechBubbleText');
+        const liveSceneCaption = document.getElementById('liveSceneCaption');
+
+        let isHoldingPad = false;
+        let boostTimeout = null;
+
+        interactiveCoupleArea.addEventListener('click', (e) => {
+            spawnClayBurst(e.clientX, e.clientY, ['💗', '✨', '🌸', '💋'], 14);
+            clayRubArm.classList.add('fast-rub');
+            liveSceneCaption.textContent = 'Giving extra warm back rubs & love ✨';
+
+            clearTimeout(boostTimeout);
+            boostTimeout = setTimeout(() => {
+                if (!isHoldingPad) {
+                    clayRubArm.classList.remove('fast-rub');
+                    liveSceneCaption.textContent = 'Rubbing your back in warm circles...';
+                }
+            }, 2600);
+        });
+
+        // ========================================================
+        // 5. "PRESS & HOLD TO RUB MY BACK" WARM GLASS PAD
+        // ========================================================
+        const holdBackRubBtn = document.getElementById('holdBackRubBtn');
+        const ambientHeatOverlay = document.getElementById('ambientHeatOverlay');
+        const reliefBar = document.getElementById('reliefBar');
+        const reliefPercent = document.getElementById('reliefPercent');
+        const milestoneWhisper = document.getElementById('milestoneWhisper');
+        const holdPadText = document.getElementById('holdPadText');
+
+        let reliefScore = 0;
+        let holdInterval = null;
+        let highestMilestone = 0;
+
+        const reliefMilestones = [
+            { pct: 25, text: '25% — Take a slow breath, baby... warming your back right now 🧡' },
+            { pct: 50, text: '50% — Don\'t cry, my love... letting all the tension melt away 💗' },
+            { pct: 75, text: '75% — Almost there, sleepyhead... sending soft forehead kisses 💋' },
+            { pct: 100, text: '100% Comforted! You\'re wrapped in warmth & love—rest easy now ❤️' }
+        ];
+
+        function updateReliefMilestone(pct) {
+            for (let i = reliefMilestones.length - 1; i >= 0; i--) {
+                if (pct >= reliefMilestones[i].pct) {
+                    milestoneWhisper.textContent = reliefMilestones[i].text;
+                    if (highestMilestone < reliefMilestones[i].pct) {
+                        highestMilestone = reliefMilestones[i].pct;
+                        const rect = holdBackRubBtn.getBoundingClientRect();
+                        spawnClayBurst(rect.left + rect.width / 2, rect.top, ['🧡', '💗', '✨', '🧸'], 18);
+                    }
+                    break;
+                }
+            }
+        }
+
+        function beginBackRubHold(e) {
+            if (e && e.cancelable) e.preventDefault();
+            if (isHoldingPad) return;
+            isHoldingPad = true;
+
+            holdBackRubBtn.classList.add('holding');
+            ambientHeatOverlay.classList.add('active');
+            clayRubArm.classList.add('fast-rub');
+            holdPadText.textContent = 'Rubbing Your Back Warmly... 🧡';
+            speechBubbleText.textContent = '"Shhh, don\'t cry, my love... I\'ve got you."';
+            liveSceneCaption.textContent = 'Sending soothing warmth & gentle back rubs...';
+
+            if (navigator.vibrate) {
+                navigator.vibrate([90, 60, 90]);
+            }
+
+            holdInterval = setInterval(() => {
+                if (reliefScore < 100) {
+                    reliefScore = Math.min(100, reliefScore + 1.6);
+                    const rounded = Math.round(reliefScore);
+                    reliefBar.style.width = rounded + '%';
+                    reliefPercent.textContent = rounded + '%';
+                    updateReliefMilestone(rounded);
+                }
+            }, 85);
+        }
+
+        function endBackRubHold() {
+            if (!isHoldingPad) return;
+            isHoldingPad = false;
+
+            holdBackRubBtn.classList.remove('holding');
+            ambientHeatOverlay.classList.remove('active');
+            clayRubArm.classList.remove('fast-rub');
+            holdPadText.textContent = reliefScore >= 100 ? 'Back Warmed! Hold Anytime ✨' : 'Press & Hold to Rub My Back';
+            liveSceneCaption.textContent = 'Rubbing your back in warm circles...';
+            clearInterval(holdInterval);
+        }
+
+        holdBackRubBtn.addEventListener('mousedown', beginBackRubHold);
+        window.addEventListener('mouseup', endBackRubHold);
+        holdBackRubBtn.addEventListener('touchstart', beginBackRubHold, { passive: false });
+        window.addEventListener('touchend', endBackRubHold);
+        window.addEventListener('touchcancel', endBackRubHold);
+
+        // ========================================================
+        // 6. MODERN PILL ACTION BAR (4 ONE-TAP ACTIONS)
+        // ========================================================
+        const clayGirlGroup = document.getElementById('clayGirlGroup');
+        const clayBoyGroup = document.getElementById('clayBoyGroup');
+        const girlEyesOpen = document.getElementById('girlEyesOpen');
+        const girlEyesHappy = document.getElementById('girlEyesHappy');
+        const girlMouthSad = document.getElementById('girlMouthSad');
+        const girlMouthSmile = document.getElementById('girlMouthSmile');
+        const clayCoupleSvg = document.getElementById('clayCoupleSvg');
+
+        function triggerPillAction(action, event) {
+            const btnRect = event.currentTarget.getBoundingClientRect();
+            const bx = btnRect.left + btnRect.width / 2;
+            const by = btnRect.top + btnRect.height / 2;
+
+            const svgRect = clayCoupleSvg.getBoundingClientRect();
+            const cx = svgRect.left + svgRect.width * 0.54;
+            const cy = svgRect.top + svgRect.height * 0.45;
+
+            if (action === 'backrubs') {
+                spawnClayBurst(bx, by, ['🤲', '🧡', '✨'], 14);
+                spawnClayBurst(cx, cy, ['🧡', '💗'], 10);
+                speechBubbleText.textContent = '"Let me rub your back until it feels all better..."';
+                liveSceneCaption.textContent = 'Intensifying warm circular back rubs 🤲';
+                milestoneWhisper.textContent = 'Rubbing your lower & upper back slowly so the ache melts away 🧡';
+
+                clayRubArm.classList.add('fast-rub');
+                ambientHeatOverlay.classList.add('active');
+                setTimeout(() => {
+                    if (!isHoldingPad) {
+                        clayRubArm.classList.remove('fast-rub');
+                        ambientHeatOverlay.classList.remove('active');
+                    }
+                }, 3200);
+
+            } else if (action === 'wipetears') {
+                spawnClayBurst(bx, by, ['💗', '🌸', '✨'], 14);
+                spawnClayBurst(cx + 25, cy - 10, ['✨', '💗'], 12);
+                speechBubbleText.textContent = '"No more tears, baby... look at that cute sleepy smile."';
+                liveSceneCaption.textContent = 'Tears wiped away—soft sleepy smile unlocked 🥺💕';
+                milestoneWhisper.textContent = 'Gently wiping every teardrop with my thumb. You\'re safe with me, my love 💕';
+
+                // Switch her expression from teary to a soft sleepy smile
+                clayGirlGroup.classList.add('tears-wiped');
+                girlEyesOpen.style.opacity = '0';
+                girlEyesHappy.style.opacity = '1';
+                girlMouthSad.style.opacity = '0';
+                girlMouthSmile.style.opacity = '1';
+
+            } else if (action === 'kiss') {
+                spawnClayBurst(bx, by, ['💋', '❤️', '😘', '✨'], 16);
+                spawnClayBurst(cx, cy - 22, ['💋', '💖', '✨'], 14);
+                speechBubbleText.textContent = '"Mwah! A soft forehead kiss just for you..."';
+                liveSceneCaption.textContent = 'Leaning in for a sweet forehead kiss 💋';
+                milestoneWhisper.textContent = 'Mwah! Kissing your forehead softly to chase away all the tiredness 💋';
+
+                clayBoyGroup.classList.remove('kissing-pose');
+                void clayBoyGroup.offsetWidth;
+                clayBoyGroup.classList.add('kissing-pose');
+
+            } else if (action === 'hug') {
+                spawnClayBurst(bx, by, ['🫂', '🧸', '💗', '✨'], 16);
+                spawnClayBurst(cx, cy, ['💗', '🧡', '✨'], 12);
+                speechBubbleText.textContent = '"Come here, let me hold you super tight..."';
+                liveSceneCaption.textContent = 'Wrapped in a cozy, glowing embrace 🫂';
+                milestoneWhisper.textContent = 'Pulling you close into a warm hug—rest your head right on my shoulder 🧸';
+
+                clayCoupleSvg.classList.remove('couple-hug-squeeze');
+                void clayCoupleSvg.offsetWidth;
+                clayCoupleSvg.classList.add('couple-hug-squeeze');
+                ambientHeatOverlay.classList.add('active');
+                setTimeout(() => {
+                    if (!isHoldingPad) ambientHeatOverlay.classList.remove('active');
+                }, 2600);
+            }
+        }
+    </script>
+</body>
+</html>
