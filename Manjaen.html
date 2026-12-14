@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sit-Ups &amp; Sorry For My Love 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================================
+           NOCTURNAL ROSE-PLUM 3D CLAY GLASSMORPHISM AESTHETIC
+           ======================================================== */
+        :root {
+            --bg-top: #38163b;
+            --bg-mid: #1d0b21;
+            --bg-bot: #0e0411;
+            --rose-gold: #f6b2c6;
+            --warm-amber: #ffaa6c;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 50% 6%, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+            color: #fff6f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-handwritten {
+            font-family: 'Caveat', cursive;
+        }
+
+        .no-select {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* 3D Volumetric Frosted Glass Card */
+        .clay-glass {
+            background: linear-gradient(145deg, rgba(58, 26, 63, 0.66) 0%, rgba(28, 12, 33, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 218, 234, 0.2);
+            box-shadow:
+                0 24px 48px -12px rgba(7, 2, 10, 0.78),
+                inset 0 1px 1px rgba(255, 255, 255, 0.24),
+                inset 0 -8px 20px rgba(16, 5, 20, 0.5);
+        }
+
+        /* ========================================================
+           FLOATING AMBIENT SPARKLES & BOKEH ORBS
+           ======================================================== */
+        @keyframes floatParticle {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.35; }
+            50% { transform: translate3d(10px, -22px, 0) scale(1.12); opacity: 0.8; }
+        }
+
+        .ambient-spark {
+            position: absolute;
+            pointer-events: none;
+            animation: floatParticle var(--dur, 7s) infinite ease-in-out;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* ========================================================
+           3D CHIBI BOY SIT-UP & GIRL GIGGLE ANIMATIONS
+           ======================================================== */
+        /* Boy Upper Torso Sit-Up Crunch Pivot at Hip (148, 208) */
+        #boyUpperBody {
+            transform-origin: 148px 208px;
+            transform: rotate(-58deg);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #boyUpperBody.crunch-up {
+            transform: rotate(6deg);
+        }
+
+        #boyUpperBody.crunch-half {
+            transform: rotate(-22deg);
+        }
+
+        #boyUpperBody.forgiven-pose {
+            transform: rotate(18deg) translate(22px, -4px);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Girl Giggle Bounce Animation */
+        @keyframes girlIdleBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-2.5px) rotate(-1deg); }
+        }
+
+        @keyframes girlHardGiggle {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-6px) rotate(-3deg) scale(1.03); }
+            50% { transform: translateY(-1px) rotate(2.5deg) scale(0.99); }
+            75% { transform: translateY(-5px) rotate(-2deg) scale(1.02); }
+        }
+
+        #chibiGirlGroup {
+            transform-origin: 295px 222px;
+            animation: girlIdleBob 3.2s infinite ease-in-out;
+        }
+
+        #chibiGirlGroup.giggling-hard {
+            animation: girlHardGiggle 0.42s ease-in-out 2;
+        }
+
+        /* Girl Giggle Hand Bouncing Over Mouth */
+        @keyframes giggleHandBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3.5px); }
+        }
+
+        .giggle-hand {
+            animation: giggleHandBounce 0.6s infinite ease-in-out;
+        }
+
+        /* Speech Bubble Floating */
+        @keyframes bubbleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .speech-bob {
+            animation: bubbleFloat 3s infinite ease-in-out;
+        }
+
+        /* Comic Sweat Drop Flying Off */
+        @keyframes sweatFly {
+            0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+            100% { transform: translate(var(--sx, -24px), var(--sy, -28px)) scale(1.15); opacity: 0; }
+        }
+
+        .sweat-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 30;
+            animation: sweatFly 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Floating Giggle & Heart Burst Particles */
+        @keyframes burstUp {
+            0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--sc, 1.15)) rotate(var(--rot, 14deg)); opacity: 0; }
+        }
+
+        .burst-badge {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+            animation: burstUp var(--dur, 1.45s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Tactile 3D Button */
+        .tactile-btn {
+            background: linear-gradient(145deg, #69264b 0%, #421530 100%);
+            box-shadow:
+                0 12px 24px rgba(10, 3, 14, 0.68),
+                inset 0 2px 3px rgba(255, 224, 238, 0.35),
+                inset 0 -4px 10px rgba(20, 5, 15, 0.6);
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
+        }
+
+        .tactile-btn:active, .tactile-btn.holding {
+            transform: scale(0.95);
+            background: linear-gradient(145deg, #913363 0%, #5e1d41 100%);
+            box-shadow:
+                0 0 30px rgba(244, 114, 182, 0.55),
+                inset 0 2px 6px rgba(255, 240, 245, 0.45);
+        }
+
+        .forgive-gold-btn {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 50%, #f59e0b 100%);
+            box-shadow: 0 12px 28px rgba(244, 63, 94, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-pink-400/30 selection:text-pink-100">
+
+    <!-- Floating Ambient Sparkles & Hearts Background -->
+    <div id="ambientBg" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- ========================================================
+         1. INTRO SCREEN: TWILIGHT APOLOGY PROMPT
+         ======================================================== -->
+    <main id="introScreen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-10 transition-all duration-700">
+        <div class="clay-glass w-full max-w-md rounded-[34px] p-7 sm:p-9 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-pink-200/55 to-transparent"></div>
+
+            <!-- 3D Glossy Clay Heart + Puppy Eyes Badge -->
+            <div class="mx-auto mb-6 w-24 h-24 rounded-3xl bg-gradient-to-br from-rose-400/25 to-amber-300/20 border border-pink-200/30 flex items-center justify-center shadow-inner relative">
+                <svg class="w-14 h-14 drop-shadow-[0_8px_16px_rgba(244,63,94,0.48)]" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                        <radialGradient id="introClayHeart" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffa6c1"/>
+                            <stop offset="48%" stop-color="#f43f5e"/>
+                            <stop offset="100%" stop-color="#881337"/>
+                        </radialGradient>
+                    </defs>
+                    <path d="M32 55C32 55 8 39.5 8 22.5C8 14.5 14.5 8.5 22 8.5C26.8 8.5 30.6 11 32 14.2C33.4 11 37.2 8.5 42 8.5C49.5 8.5 56 14.5 56 22.5C56 39.5 32 55 32 55Z" fill="url(#introClayHeart)"/>
+                    <ellipse cx="20" cy="18" rx="5.5" ry="3" transform="rotate(-32 20 18)" fill="#ffffff" opacity="0.68"/>
+                </svg>
+                <span class="absolute -bottom-2.5 bg-gradient-to-r from-pink-500 to-amber-400 text-[#1d0815] text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full shadow">
+                    Punishment Mode 🥺
+                </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-pink-100 mb-3 leading-snug">
+                I messed up and I owe you a million apologies...
+            </h1>
+
+            <p class="text-sm sm:text-base text-rose-100/85 leading-relaxed mb-8 font-medium">
+                I'm already on the yoga mat ready to do sit-ups until you laugh. <br>
+                <span class="text-amber-200 font-bold">Will you open this for me?</span>
+            </p>
+
+            <button id="openApologyBtn" class="tactile-btn w-full py-4 px-6 rounded-full text-pink-50 font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer hover:brightness-110">
+                <span>Open My Apology 💖</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================================
+         2. MAIN INTERACTIVE STAGE: SIT-UPS & GIGGLES
+         ======================================================== -->
+    <section id="mainStage" class="hidden relative z-10 min-h-screen py-5 px-4 sm:px-6 max-w-lg mx-auto flex flex-col items-center">
+        
+        <!-- Top Header Bar with Sound Toggle -->
+        <div class="w-full flex items-center justify-between mb-4 px-1 fade-in-up">
+            <div class="clay-glass px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold text-pink-200">
+                <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+                <span>Apology Workout</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="soundToggleBtn" class="clay-glass px-3 py-1.5 rounded-full text-xs font-bold text-amber-200 hover:text-white transition" title="Toggle cute sound effects">
+                    🔊 SFX: On
+                </button>
+                <button id="replayIntroBtn" class="clay-glass px-3 py-1.5 rounded-full text-xs font-semibold text-rose-200/85 hover:text-white transition">
+                    Intro ↺
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             3D CLAY / PIXAR-STYLE INTERACTIVE STAGE
+             ==================================================== -->
+        <div id="stageCard" class="clay-glass w-full rounded-[32px] p-4 sm:p-5 mb-5 relative overflow-hidden fade-in-up">
+            
+            <!-- Top Scene Status -->
+            <div class="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-pink-200/80 mb-2 px-1">
+                <span id="sceneStatusText">Ready to crunch for your forgiveness!</span>
+                <span class="text-amber-200">Tap us ✨</span>
+            </div>
+
+            <!-- Dual Floating Speech Bubbles -->
+            <div class="relative z-20 flex items-center justify-between gap-2 px-1 mb-1">
+                <!-- Boy Apology Speech Bubble -->
+                <div class="speech-bob flex-1 px-3.5 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-pink-200/35 shadow-lg text-center">
+                    <p id="boySpeechText" class="text-xs sm:text-sm font-bold text-pink-50 leading-tight">
+                        "I'm so sorry, my love!"
+                    </p>
+                </div>
+
+                <!-- Girl Giggle Bubble -->
+                <div class="speech-bob px-3 py-2 rounded-2xl bg-rose-400/20 backdrop-blur-md border border-amber-200/35 shadow-lg text-center" style="animation-delay: 0.6s;">
+                    <p id="girlGiggleText" class="text-xs sm:text-sm font-extrabold text-amber-200 whitespace-nowrap">
+                        Hehe~ 🤭
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3D Volumetric SVG Scene -->
+            <div id="svgClickArea" role="button" tabindex="0" aria-label="Tap characters to do a sit-up" class="w-full max-w-md mx-auto cursor-pointer select-none relative">
+                <svg id="apologySvg" viewBox="0 0 420 265" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Volumetric Soft Drop Shadow -->
+                        <filter id="clayDropShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0a020d" flood-opacity="0.65"/>
+                        </filter>
+
+                        <!-- Subsurface 3D Skin Gradients -->
+                        <radialGradient id="boyClaySkin" cx="38%" cy="30%" r="68%">
+                            <stop offset="0%" stop-color="#f8d2ae"/>
+                            <stop offset="56%" stop-color="#dfa278"/>
+                            <stop offset="100%" stop-color="#a36742"/>
+                        </radialGradient>
+
+                        <radialGradient id="girlClaySkin" cx="38%" cy="28%" r="68%">
+                            <stop offset="0%" stop-color="#fff1e8"/>
+                            <stop offset="58%" stop-color="#f5cbb7"/>
+                            <stop offset="100%" stop-color="#c48c76"/>
+                        </radialGradient>
+
+                        <!-- Glossy Silky Hair & Cap -->
+                        <radialGradient id="glossyDarkHair" cx="35%" cy="22%" r="75%">
+                            <stop offset="0%" stop-color="#483b4d"/>
+                            <stop offset="38%" stop-color="#1d1621"/>
+                            <stop offset="100%" stop-color="#0b070d"/>
+                        </radialGradient>
+
+                        <radialGradient id="snapbackBlack" cx="35%" cy="24%" r="75%">
+                            <stop offset="0%" stop-color="#4a4752"/>
+                            <stop offset="48%" stop-color="#1c1a21"/>
+                            <stop offset="100%" stop-color="#08070a"/>
+                        </radialGradient>
+
+                        <!-- 3D Clothing & Props -->
+                        <linearGradient id="oversizedBlackTee" x1="20%" y1="0%" x2="85%" y2="100%">
+                            <stop offset="0%" stop-color="#3b3842"/>
+                            <stop offset="52%" stop-color="#19171e"/>
+                            <stop offset="100%" stop-color="#09080b"/>
+                        </linearGradient>
+
+                        <linearGradient id="darkJoggers" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#33303b"/>
+                            <stop offset="100%" stop-color="#141218"/>
+                        </linearGradient>
+
+                        <linearGradient id="girlCozyTop" x1="20%" y1="0%" x2="85%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe2ee"/>
+                            <stop offset="52%" stop-color="#f59ec2"/>
+                            <stop offset="100%" stop-color="#b5547d"/>
+                        </linearGradient>
+
+                        <linearGradient id="plushYogaMat" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#702853"/>
+                            <stop offset="50%" stop-color="#94356c"/>
+                            <stop offset="100%" stop-color="#5e1f45"/>
+                        </linearGradient>
+
+                        <radialGradient id="plushCushion" cx="40%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffd5e5"/>
+                            <stop offset="55%" stop-color="#e879a6"/>
+                            <stop offset="100%" stop-color="#9d3462"/>
+                        </radialGradient>
+
+                        <radialGradient id="rosyCheek3D" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.82"/>
+                            <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+                        </radialGradient>
+
+                        <linearGradient id="metallicSilver" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#cbd5e1"/>
+                            <stop offset="50%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#94a3b8"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Ambient Floor Shadow -->
+                    <ellipse cx="210" cy="248" rx="185" ry="13" fill="#07020a" opacity="0.78"/>
+
+                    <!-- ============================================
+                         PLUSH COZY YOGA MAT (LEFT/CENTER)
+                         ============================================ -->
+                    <g filter="url(#clayDropShadow)">
+                        <rect x="24" y="220" width="218" height="18" rx="9" fill="url(#plushYogaMat)" stroke="#f9a8d4" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <!-- Mat Rim Highlight -->
+                        <line x1="34" y1="224" x2="232" y2="224" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- ============================================
+                         3D CHIBI BOY DOING SIT-UPS ON YOGA MAT
+                         ============================================ -->
+                    <g filter="url(#clayDropShadow)">
+                        <!-- BOY LOWER BODY: BENT KNEES & SNEAKERS PLANTED ON MAT -->
+                        <g id="boyLowerBody">
+                            <!-- Back Leg -->
+                            <path d="M148 208 Q174 172 192 174 Q205 176 212 214" fill="none" stroke="#18161f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Front Leg (Dark Joggers) -->
+                            <path d="M146 210 Q170 170 188 172 Q202 174 208 215" fill="none" stroke="url(#darkJoggers)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Cute 3D Sneakers -->
+                            <rect x="196" y="207" width="28" height="14" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <path d="M202 213 H218" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- BOY UPPER BODY (PIVOTS AT HIP 148, 208 FOR SIT-UPS!) -->
+                        <g id="boyUpperBody">
+                            <!-- Oversized Black Tee Torso -->
+                            <path d="M132 212 C130 175, 134 148, 148 148 C162 148, 166 175, 164 212 Z" fill="url(#oversizedBlackTee)"/>
+                            <!-- Thin Silver Chain Necklace -->
+                            <path d="M140 152 Q148 168 156 152" fill="none" stroke="url(#metallicSilver)" stroke-width="2.2" stroke-linecap="round"/>
+
+                            <!-- 3D Chibi Boy Head -->
+                            <circle cx="148" cy="112" r="38" fill="url(#boyClaySkin)"/>
+
+                            <!-- Short Tapered Dark Hair Fade -->
+                            <path d="M110 112 C109 94, 118 82, 132 78 L132 98 C121 101, 115 106, 110 112 Z" fill="url(#glossyDarkHair)"/>
+
+                            <!-- Backwards Black Snapback Cap with Silver Buckle -->
+                            <path d="M113 102 C115 70, 140 61, 166 65 C181 68, 188 82, 186 98 Z" fill="url(#snapbackBlack)"/>
+                            <path d="M128 70 Q152 65 174 74" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2.8" stroke-linecap="round"/>
+                            <!-- Backwards Brim -->
+                            <path d="M115 96 L87 101 C83 102, 84 108, 89 108 L117 103 Z" fill="#110f14"/>
+                            <!-- Snapback Strap & Silver Buckle -->
+                            <rect x="108" y="93" width="16" height="4.5" rx="2.2" fill="#2c2933"/>
+                            <rect x="113" y="92.5" width="5" height="5.5" rx="1" fill="url(#metallicSilver)"/>
+
+                            <!-- Boy Expressive Eyebrows (Puppy Pleading Look) -->
+                            <path d="M150 100 Q158 95 165 101" fill="none" stroke="#1e1721" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M169 101 Q176 95 182 100" fill="none" stroke="#1e1721" stroke-width="3" stroke-linecap="round"/>
+
+                            <!-- Boy Eyes (Switches between Effort Squint, Puppy Eyes & Happy Love Eyes) -->
+                            <g id="boyEyesNormal">
+                                <circle cx="157" cy="111" r="5.8" fill="#18121c"/>
+                                <circle cx="155.2" cy="109" r="2.3" fill="#ffffff"/>
+                                <circle cx="175" cy="111" r="5.8" fill="#18121c"/>
+                                <circle cx="173.2" cy="109" r="2.3" fill="#ffffff"/>
+                            </g>
+
+                            <g id="boyEyesPuppy" opacity="0">
+                                <circle cx="157" cy="111" r="7.2" fill="#18121c"/>
+                                <circle cx="154.5" cy="108" r="3" fill="#ffffff"/>
+                                <circle cx="159" cy="113.5" r="1.5" fill="#ffffff"/>
+                                <circle cx="175" cy="111" r="7.2" fill="#18121c"/>
+                                <circle cx="172.5" cy="108" r="3" fill="#ffffff"/>
+                                <circle cx="177" cy="113.5" r="1.5" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Rosy Effort Blush -->
+                            <ellipse cx="165" cy="122" rx="9" ry="4.8" fill="url(#rosyCheek3D)" opacity="0.65"/>
+
+                            <!-- Boy Mouth (Pleading O / Sweet Apology Smile) -->
+                            <path id="boyMouthSorry" d="M161 127 Q166 123 171 127 Q166 132 161 127 Z" fill="#be123c"/>
+                            <path id="boyMouthLove" opacity="0" d="M160 125 Q166 132 172 125" fill="none" stroke="#be123c" stroke-width="2.8" stroke-linecap="round"/>
+
+                            <!-- BOY ARMS: CRUNCHING HANDS / HOLDING EARS IN DESI APOLOGY STYLE -->
+                            <g id="boyArmsNormal">
+                                <!-- Black Tee Sleeve & Arm Bent Up Toward Head -->
+                                <path d="M148 162 L172 146 L156 124" fill="none" stroke="url(#boyClaySkin)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M148 162 L162 153" fill="none" stroke="url(#oversizedBlackTee)" stroke-width="15" stroke-linecap="round"/>
+                                <!-- Brown Leather Watch on Wrist -->
+                                <line x1="158" y1="133" x2="167" y2="128" stroke="#78350f" stroke-width="5.5" stroke-linecap="round"/>
+                                <circle cx="162.5" cy="130.5" r="5.5" fill="#18181b" stroke="#f59e0b" stroke-width="1.6"/>
+                                <!-- Hand Near Ear/Head -->
+                                <circle cx="154" cy="122" r="7.5" fill="url(#boyClaySkin)"/>
+                            </g>
+
+                            <!-- Special "Holding Both Ears" Desi Apology Pose -->
+                            <g id="boyArmsEars" opacity="0">
+                                <path d="M138 160 Q114 146 114 118" fill="none" stroke="url(#boyClaySkin)" stroke-width="10.5" stroke-linecap="round"/>
+                                <circle cx="114" cy="116" r="7.5" fill="url(#boyClaySkin)"/>
+                                <path d="M158 160 Q186 146 184 118" fill="none" stroke="url(#boyClaySkin)" stroke-width="10.5" stroke-linecap="round"/>
+                                <!-- Brown Watch on Right Wrist -->
+                                <line x1="179" y1="128" x2="188" y2="128" stroke="#78350f" stroke-width="5.5" stroke-linecap="round"/>
+                                <circle cx="183.5" cy="128" r="5.5" fill="#18181b" stroke="#f59e0b" stroke-width="1.6"/>
+                                <circle cx="184" cy="116" r="7.5" fill="url(#boyClaySkin)"/>
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- ============================================
+                         3D CHIBI GIRL GIGGLING ON PLUSH CUSHION (RIGHT)
+                         ============================================ -->
+                    <g id="chibiGirlGroup" filter="url(#clayDropShadow)">
+                        <!-- Plush Round Cushion She Sits On -->
+                        <ellipse cx="305" cy="226" rx="48" ry="15" fill="url(#plushCushion)" stroke="#ffe4ef" stroke-opacity="0.35" stroke-width="1.5"/>
+
+                        <!-- Silky Long Dark Hair (Back Layer) -->
+                        <path d="M262 128 C254 78, 288 62, 322 72 C352 82, 360 134, 352 204 C328 214, 270 212, 258 198 Z" fill="url(#glossyDarkHair)"/>
+                        <path d="M284 70 Q310 64 334 78" fill="none" stroke="#c084fc" stroke-opacity="0.28" stroke-width="2.8" stroke-linecap="round"/>
+
+                        <!-- Cozy Pastel Sweater Body -->
+                        <path d="M268 222 C270 178, 284 162, 305 162 C326 162, 340 178, 342 222 Z" fill="url(#girlCozyTop)"/>
+
+                        <!-- 3D Chibi Girl Head -->
+                        <circle cx="304" cy="124" r="40" fill="url(#girlClaySkin)"/>
+
+                        <!-- Girl Silky Front Bangs & Side Locks -->
+                        <path d="M264 125 C264 84, 290 72, 322 82 C340 88, 344 112, 340 135 C333 112, 319 97, 300 95 C281 94, 271 108, 264 125 Z" fill="url(#glossyDarkHair)"/>
+                        <path d="M280 87 Q302 80 322 89" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Girl Happy Raised Eyebrows -->
+                        <path d="M276 111 Q283 105 290 111" fill="none" stroke="#241b26" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M302 111 Q309 105 316 111" fill="none" stroke="#241b26" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- Girl Sparkling Happy Giggling Eyes (^ ^) -->
+                        <path d="M276 123 Q283 115 290 123" fill="none" stroke="#18121c" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M302 123 Q309 115 316 123" fill="none" stroke="#18121c" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Rosy Giggling Cheeks -->
+                        <ellipse cx="275" cy="133" rx="9.5" ry="5.5" fill="url(#rosyCheek3D)"/>
+                        <ellipse cx="319" cy="133" rx="9.5" ry="5.5" fill="url(#rosyCheek3D)"/>
+
+                        <!-- Cute Open Giggling Mouth ("Hehe!") -->
+                        <path d="M291 136 Q297 135 303 136 Q302 146 297 146 Q292 146 291 136 Z" fill="#e11d48"/>
+                        <path d="M293 142 Q297 140 301 142" fill="none" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Girl Cute Hand Covering Mouth While Giggling -->
+                        <g class="giggle-hand">
+                            <path d="M274 176 Q276 156 289 144" fill="none" stroke="url(#girlCozyTop)" stroke-width="13" stroke-linecap="round"/>
+                            <circle cx="290" cy="143" r="8" fill="url(#girlClaySkin)"/>
+                        </g>
+                    </g>
+
+                    <!-- Celebratory Forgiveness Heart Burst Over Both (Hidden until Forgiven) -->
+                    <g id="forgivenHeartBanner" opacity="0">
+                        <text x="215" y="65" text-anchor="middle" font-size="28">💖</text>
+                        <text x="180" y="78" text-anchor="middle" font-size="18">💋</text>
+                        <text x="250" y="78" text-anchor="middle" font-size="18">✨</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             SIT-UP COUNTER & FORGIVENESS METER CARD
+             ==================================================== -->
+        <div class="clay-glass w-full rounded-[30px] p-5 mb-5 fade-in-up">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-200 flex items-center gap-1.5">
+                    <span>💪</span>
+                    <span id="situpCounterLabel">Sit-Ups Done: 0 / 20</span>
+                </span>
+                <span id="forgivenessPercent" class="text-xs sm:text-sm font-extrabold text-pink-200">
+                    Forgiveness: 0%
+                </span>
+            </div>
+
+            <!-- Progress Track -->
+            <div class="w-full h-3.5 rounded-full bg-black/45 border border-pink-200/15 overflow-hidden p-0.5 mb-3">
+                <div id="forgivenessBar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-pink-400 to-amber-300 shadow-[0_0_12px_rgba(244,114,182,0.7)] transition-all duration-200" style="width: 0%;"></div>
+            </div>
+
+            <p id="milestoneCaption" class="text-center text-xs sm:text-sm font-semibold text-pink-100/90 mb-4 min-h-[36px] flex items-center justify-center">
+                Tap or hold below to make me do sit-ups until you smile! 🥺
+            </p>
+
+            <!-- Primary Interactive Sit-Up Button / Hold Pad -->
+            <button id="situpHoldBtn" type="button" class="tactile-btn no-select w-full py-4 px-5 rounded-full text-pink-50 font-extrabold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                <span>Tap or Hold to Make Me Do Sit-Ups! 💪🥺</span>
+            </button>
+        </div>
+
+        <!-- ====================================================
+             QUICK FUN ACTION BUTTONS (4 BUTTONS)
+             ==================================================== -->
+        <div class="clay-glass w-full rounded-[30px] p-5 mb-5 fade-in-up">
+            <h2 class="text-center text-xs font-extrabold uppercase tracking-widest text-rose-200/80 mb-3.5">
+                Punishment &amp; Giggle Controls 🤭
+            </h2>
+
+            <div class="grid grid-cols-2 gap-3">
+                <!-- 1. 10 Extra Sit-Ups! -->
+                <button id="extraSitupsBtn" type="button" class="flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/30 shadow-md active:scale-95 transition-all">
+                    <span class="text-lg">😅</span>
+                    <span class="font-bold text-xs sm:text-sm text-amber-100">10 Extra Sit-Ups!</span>
+                </button>
+
+                <!-- 2. Puppy Eyes & Ears Hold -->
+                <button id="puppyEarsBtn" type="button" class="flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-full bg-white/10 hover:bg-white/15 border border-pink-200/30 shadow-md active:scale-95 transition-all">
+                    <span class="text-lg">🥺</span>
+                    <span class="font-bold text-xs sm:text-sm text-pink-100">Puppy Eyes &amp; Ears</span>
+                </button>
+
+                <!-- 3. Make Her Giggle More -->
+                <button id="giggleMoreBtn" type="button" class="flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-full bg-white/10 hover:bg-white/15 border border-rose-200/30 shadow-md active:scale-95 transition-all">
+                    <span class="text-lg">🤭</span>
+                    <span class="font-bold text-xs sm:text-sm text-rose-100">Make Her Giggle</span>
+                </button>
+
+                <!-- 4. I Forgive You ❤️ -->
+                <button id="forgiveBtn" type="button" class="forgive-gold-btn flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-full text-white shadow-lg active:scale-95 transition-all">
+                    <span class="text-lg">❤️</span>
+                    <span class="font-extrabold text-xs sm:text-sm">I Forgive You</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             SWEET ROMANTIC APOLOGY NOTE (EXPANDS ON FORGIVENESS)
+             ==================================================== -->
+        <article id="apologyNoteCard" class="clay-glass w-full rounded-[32px] p-6 sm:p-7 mb-8 fade-in-up">
+            <div class="flex items-center justify-between mb-2">
+                <h2 id="noteHeading" class="font-handwritten text-3xl sm:text-4xl text-pink-200">
+                    My Sincere Apology, Baby...
+                </h2>
+                <span class="text-2xl">💌</span>
+            </div>
+
+            <div id="noteBody" class="space-y-3 text-sm sm:text-[15px] text-rose-100/90 leading-relaxed">
+                <p>
+                    I hate ever making you upset, even for a second. Your smile and that adorable giggle of yours are my favorite things in the entire world—so I'll gladly do a hundred sit-ups and hold my ears until you're smiling again.
+                </p>
+                <p class="font-handwritten text-2xl sm:text-3xl text-amber-200 text-right pt-1">
+                    I love you endlessly, my cute princess ❤️
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <script>
+        // ========================================================
+        // 1. FLOATING AMBIENT SPARKLES & HEARTS BACKGROUND
+        // ========================================================
+        const ambientBg = document.getElementById('ambientBg');
+        const ambientIcons = ['✨', '💖', '🌸', '💕', '💫'];
+
+        for (let i = 0; i < 16; i++) {
+            const el = document.createElement('div');
+            el.className = 'ambient-spark';
+            el.textContent = ambientIcons[i % ambientIcons.length];
+            el.style.left = (Math.random() * 96) + 'vw';
+            el.style.top = (Math.random() * 96) + 'vh';
+            el.style.fontSize = (12 + Math.random() * 12) + 'px';
+            el.style.setProperty('--dur', (5.5 + Math.random() * 4.5) + 's');
+            el.style.setProperty('--delay', (-Math.random() * 5) + 's');
+            ambientBg.appendChild(el);
+        }
+
+        // ========================================================
+        // 2. WEB AUDIO API COMEDIC "HUFF!" & GIGGLE CHIME SFX
+        // ========================================================
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSitupHuffSound() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                // Cute soft comedic "huff!" pitch glide
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.exponentialRampToValueAtTime(310, now + 0.12);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.07, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.17);
+            } catch (e) {}
+        }
+
+        function playGiggleChime(freq = 660) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.18);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.32);
+            } catch (e) {}
+        }
+
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundToggleBtn.textContent = soundEnabled ? '🔊 SFX: On' : '🔇 SFX: Off';
+            if (soundEnabled) playGiggleChime(587.33);
+        });
+
+        // ========================================================
+        // 3. PARTICLE BURST & SWEAT DROP HELPERS
+        // ========================================================
+        function spawnBurst(x, y, items, count = 12) {
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'burst-badge font-extrabold text-pink-100 drop-shadow';
+                p.textContent = items[Math.floor(Math.random() * items.length)];
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+                const dist = 45 + Math.random() * 95;
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                p.style.fontSize = (14 + Math.random() * 10) + 'px';
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', (Math.sin(angle) * dist - 35) + 'px');
+                p.style.setProperty('--rot', (Math.random() * 45 - 22) + 'deg');
+                p.style.setProperty('--sc', (0.9 + Math.random() * 0.5).toFixed(2));
+                p.style.setProperty('--dur', (1.1 + Math.random() * 0.55).toFixed(2) + 's');
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1750);
+            }
+        }
+
+        const stageCard = document.getElementById('stageCard');
+        function spawnComicSweatDrop() {
+            const sweat = document.createElement('div');
+            sweat.className = 'sweat-particle text-base sm:text-lg';
+            sweat.textContent = '💦';
+            sweat.style.left = (28 + Math.random() * 16) + '%';
+            sweat.style.top = (36 + Math.random() * 12) + '%';
+            sweat.style.setProperty('--sx', (-18 - Math.random() * 24) + 'px');
+            sweat.style.setProperty('--sy', (-18 - Math.random() * 22) + 'px');
+            stageCard.appendChild(sweat);
+            setTimeout(() => sweat.remove(), 780);
+        }
+
+        // ========================================================
+        // 4. INTRO -> MAIN STAGE TRANSITION
+        // ========================================================
+        const introScreen = document.getElementById('introScreen');
+        const mainStage = document.getElementById('mainStage');
+        const openApologyBtn = document.getElementById('openApologyBtn');
+        const replayIntroBtn = document.getElementById('replayIntroBtn');
+
+        openApologyBtn.addEventListener('click', () => {
+            playGiggleChime(523.25);
+            const rect = openApologyBtn.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ['💖', '🥺', '✨', '🤭'], 22);
+
+            introScreen.style.opacity = '0';
+            introScreen.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+                mainStage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 460);
+        });
+
+        replayIntroBtn.addEventListener('click', () => {
+            mainStage.classList.add('hidden');
+            introScreen.classList.remove('hidden');
+            introScreen.style.opacity = '1';
+            introScreen.style.transform = 'scale(1)';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========================================================
+        // 5. SIT-UP ENGINE, COUNTER & FORGIVENESS METER
+        // ========================================================
+        const boyUpperBody = document.getElementById('boyUpperBody');
+        const chibiGirlGroup = document.getElementById('chibiGirlGroup');
+        const boySpeechText = document.getElementById('boySpeechText');
+        const girlGiggleText = document.getElementById('girlGiggleText');
+        const situpCounterLabel = document.getElementById('situpCounterLabel');
+        const forgivenessPercent = document.getElementById('forgivenessPercent');
+        const forgivenessBar = document.getElementById('forgivenessBar');
+        const milestoneCaption = document.getElementById('milestoneCaption');
+        const sceneStatusText = document.getElementById('sceneStatusText');
+        const apologySvg = document.getElementById('apologySvg');
+
+        let situpCount = 0;
+        const targetSitups = 20;
+        let isCrunching = false;
+        let isForgiven = false;
+        let holdInterval = null;
+
+        const apologyLines = [
+            '"I\'m so sorry, my love!"',
+            '"Forgive your silly boy, please? 🥺"',
+            '"One more crunch for my princess!"',
+            '"I promise I\'ll never do it again!"',
+            '"Anything to see that cute giggle!"',
+            '"Huff... puff... still sorry, baby!"'
+        ];
+
+        const giggleLines = [
+            'Hehe~ 🤭',
+            'Haha! 😂💕',
+            'So silly! 🤭',
+            'Hihihi~ 💖',
+            'Keep going! 😆',
+            'Aww cutie! 🥰'
+        ];
+
+        function updateMeterUI() {
+            const pct = Math.min(100, Math.round((situpCount / targetSitups) * 100));
+            situpCounterLabel.textContent = `Sit-Ups Done: ${situpCount} / ${targetSitups}`;
+            forgivenessPercent.textContent = `Forgiveness: ${pct}%`;
+            forgivenessBar.style.width = pct + '%';
+
+            if (!isForgiven) {
+                if (situpCount >= 20) {
+                    milestoneCaption.textContent = '20/20 Sit-Ups Complete! She\'s giggling so hard—tap "I Forgive You ❤️"!';
+                } else if (situpCount >= 10) {
+                    milestoneCaption.textContent = 'Halfway there! Look how hard she\'s giggling at you 😅💕';
+                } else if (situpCount > 0) {
+                    milestoneCaption.textContent = 'Keep crunching! Every sit-up melts her anger away 🤭';
+                }
+            }
+        }
+
+        function performOneSitup(rapid = false) {
+            if (isForgiven) {
+                // If already forgiven, tapping gives extra kisses & giggles!
+                const svgRect = apologySvg.getBoundingClientRect();
+                spawnBurst(svgRect.left + svgRect.width * 0.55, svgRect.top + svgRect.height * 0.4, ['💋', '💖', '🤗'], 10);
+                playGiggleChime(783.99);
+                return;
+            }
+
+            if (isCrunching && !rapid) return;
+            isCrunching = true;
+
+            // Crunch UP
+            boyUpperBody.classList.remove('forgiven-pose');
+            boyUpperBody.classList.add('crunch-up');
+            playSitupHuffSound();
+            spawnComicSweatDrop();
+
+            situpCount++;
+            updateMeterUI();
+
+            // Cycle apologies & giggles
+            boySpeechText.textContent = apologyLines[situpCount % apologyLines.length];
+            girlGiggleText.textContent = giggleLines[situpCount % giggleLines.length];
+            sceneStatusText.textContent = `Rep #${situpCount} — Huffing & apologizing!`;
+
+            // Trigger Girl Giggle Animation & Floating Hearts
+            chibiGirlGroup.classList.remove('giggling-hard');
+            void chibiGirlGroup.offsetWidth;
+            chibiGirlGroup.classList.add('giggling-hard');
+
+            const svgRect = apologySvg.getBoundingClientRect();
+            spawnBurst(
+                svgRect.left + svgRect.width * 0.72,
+                svgRect.top + svgRect.height * 0.35,
+                ['Hehe!', '💖', '🤭', '💕'],
+                rapid ? 4 : 7
+            );
+
+            // Return DOWN after crunch
+            const downDelay = rapid ? 140 : 240;
+            setTimeout(() => {
+                if (!isForgiven) {
+                    boyUpperBody.classList.remove('crunch-up');
+                }
+                isCrunching = false;
+            }, downDelay);
+        }
+
+        // Tap on SVG characters directly to do a sit-up
+        document.getElementById('svgClickArea').addEventListener('click', () => {
+            performOneSitup(false);
+        });
+
+        // Primary Hold / Tap Sit-Up Button
+        const situpHoldBtn = document.getElementById('situpHoldBtn');
+
+        function startSitupHold(e) {
+            if (e && e.cancelable) e.preventDefault();
+            situpHoldBtn.classList.add('holding');
+            performOneSitup(false);
+
+            clearInterval(holdInterval);
+            holdInterval = setInterval(() => {
+                performOneSitup(true);
+            }, 300);
+        }
+
+        function stopSitupHold() {
+            situpHoldBtn.classList.remove('holding');
+            clearInterval(holdInterval);
+        }
+
+        situpHoldBtn.addEventListener('mousedown', startSitupHold);
+        window.addEventListener('mouseup', stopSitupHold);
+        situpHoldBtn.addEventListener('touchstart', startSitupHold, { passive: false });
+        window.addEventListener('touchend', stopSitupHold);
+        window.addEventListener('touchcancel', stopSitupHold);
+
+        // ========================================================
+        // 6. QUICK FUN BUTTONS
+        // ========================================================
+        const boyEyesNormal = document.getElementById('boyEyesNormal');
+        const boyEyesPuppy = document.getElementById('boyEyesPuppy');
+        const boyArmsNormal = document.getElementById('boyArmsNormal');
+        const boyArmsEars = document.getElementById('boyArmsEars');
+        const boyMouthSorry = document.getElementById('boyMouthSorry');
+        const boyMouthLove = document.getElementById('boyMouthLove');
+        const forgivenHeartBanner = document.getElementById('forgivenHeartBanner');
+
+        // 1. "10 Extra Sit-Ups! 😅"
+        document.getElementById('extraSitupsBtn').addEventListener('click', (e) => {
+            if (isForgiven) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top, ['😅', '💪', '💦'], 12);
+
+            let repsLeft = 10;
+            const burstTimer = setInterval(() => {
+                if (repsLeft <= 0 || isForgiven) {
+                    clearInterval(burstTimer);
+                    return;
+                }
+                performOneSitup(true);
+                repsLeft--;
+            }, 240);
+        });
+
+        // 2. "Puppy Eyes & Ears Hold 🥺"
+        let puppyTimeout = null;
+        document.getElementById('puppyEarsBtn').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top, ['🥺', '💖', '✨'], 14);
+            playGiggleChime(659.25);
+
+            // Sit up & hold ears in classic cute apology style
+            boyUpperBody.classList.add('crunch-up');
+            boyEyesNormal.style.opacity = '0';
+            boyEyesPuppy.style.opacity = '1';
+            boyArmsNormal.style.opacity = '0';
+            boyArmsEars.style.opacity = '1';
+
+            boySpeechText.textContent = '"Holding my ears! Maaf kar do na, my love 🥺"';
+            girlGiggleText.textContent = 'Aww hehe~ 🤭💖';
+            sceneStatusText.textContent = 'Holding ears with giant puppy eyes 🥺';
+
+            chibiGirlGroup.classList.remove('giggling-hard');
+            void chibiGirlGroup.offsetWidth;
+            chibiGirlGroup.classList.add('giggling-hard');
+
+            clearTimeout(puppyTimeout);
+            puppyTimeout = setTimeout(() => {
+                if (!isForgiven) {
+                    boyUpperBody.classList.remove('crunch-up');
+                    boyEyesNormal.style.opacity = '1';
+                    boyEyesPuppy.style.opacity = '0';
+                    boyArmsNormal.style.opacity = '1';
+                    boyArmsEars.style.opacity = '0';
+                }
+            }, 3400);
+        });
+
+        // 3. "Make Her Giggle More 🤭"
+        document.getElementById('giggleMoreBtn').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top, ['Hehe!', 'Haha!', '🤭', '💖', '✨'], 16);
+
+            const svgRect = apologySvg.getBoundingClientRect();
+            spawnBurst(svgRect.left + svgRect.width * 0.72, svgRect.top + svgRect.height * 0.35, ['Hehe~', '😂', '💕', '🌸'], 12);
+
+            playGiggleChime(783.99);
+            girlGiggleText.textContent = 'Hahahaha! 🤭💕';
+            sceneStatusText.textContent = 'She can\'t stop giggling at you!';
+
+            chibiGirlGroup.classList.remove('giggling-hard');
+            void chibiGirlGroup.offsetWidth;
+            chibiGirlGroup.classList.add('giggling-hard');
+        });
+
+        // 4. "I Forgive You ❤️" Celebratory Finale
+        document.getElementById('forgiveBtn').addEventListener('click', (e) => {
+            isForgiven = true;
+            clearInterval(holdInterval);
+
+            const rect = e.currentTarget.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top, ['❤️', '💋', '🤗', '🎉', '💖'], 26);
+
+            const svgRect = apologySvg.getBoundingClientRect();
+            spawnBurst(svgRect.left + svgRect.width * 0.55, svgRect.top + svgRect.height * 0.35, ['💋', '💖', '🤗', '✨'], 22);
+
+            playGiggleChime(880.0);
+
+            // Fill meter to 100%
+            forgivenessPercent.textContent = 'Forgiveness: 100% ❤️';
+            forgivenessBar.style.width = '100%';
+            milestoneCaption.textContent = 'SHE FORGAVE YOU! Official hug & kisses unlocked! 🎉❤️';
+            sceneStatusText.textContent = 'Forgiven! Leaning in for a big hug & kiss 💋';
+
+            // Transition Boy into Forgiven Lean-In Pose with Happy Smile
+            boyUpperBody.classList.remove('crunch-up');
+            boyUpperBody.classList.add('forgiven-pose');
+            boyEyesNormal.style.opacity = '1';
+            boyEyesPuppy.style.opacity = '0';
+            boyArmsNormal.style.opacity = '1';
+            boyArmsEars.style.opacity = '0';
+            boyMouthSorry.style.opacity = '0';
+            boyMouthLove.style.opacity = '1';
+            forgivenHeartBanner.style.opacity = '1';
+
+            boySpeechText.textContent = '"Yay! Come here for a million kisses! 💋"';
+            girlGiggleText.textContent = 'I love you! ❤️';
+
+            // Update Apology Note Card to Celebratory Sweet Finale
+            document.getElementById('noteHeading').textContent = 'Thank You For Forgiving Me, My Love ❤️';
+            document.getElementById('noteBody').innerHTML = `
+                <p>
+                    You have the biggest, sweetest heart in the world. Thank you for laughing at my silly sit-ups and letting me make it up to you!
+                </p>
+                <p>
+                    Consider this your official voucher for unlimited forehead kisses, warm hugs, and your favorite treats whenever we're together next.
+                </p>
+                <p class="font-handwritten text-2xl sm:text-3xl text-amber-200 text-right pt-1">
+                    Forever yours, your goofy boy ❤️
+                </p>
+            `;
+        });
+    </script>
+</body>
+</html>
