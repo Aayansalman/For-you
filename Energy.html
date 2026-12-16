@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>میری جان کے لیے ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2b1055, #7597de, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Nastaliq Urdu', 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 35px 25px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        .card:active {
+            transform: scale(0.97);
+        }
+
+        .hug-icon {
+            font-size: 80px;
+            display: inline-block;
+            animation: hugPulse 2s infinite ease-in-out;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 15px rgba(255, 182, 193, 0.8));
+        }
+
+        @keyframes hugPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15) rotate(3deg); }
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ffe4e1;
+            line-height: 1.8;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 2.1;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .energy-bar-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            height: 16px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .energy-bar {
+            height: 100%;
+            width: 20%;
+            background: linear-gradient(90deg, #ff758c, #ff7eb3, #ffd700);
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 0 10px #ffd700;
+        }
+
+        .tap-hint {
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 8px 18px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 10px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .floating-item {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            z-index: 99;
+            animation: floatUp 2.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-150px) scale(1.3) rotate(15deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-350px) scale(1) rotate(-15deg);
+            }
+        }
+    </style>
+</head>
+<body onclick="handleTap(event)">
+
+    <div class="card">
+        <div class="hug-icon" id="mainEmoji">🫂❤️</div>
+        <h1 id="title">میری پیاری جان، غصہ چھوڑو...</h1>
+        <p id="message">
+            مجھے پتہ ہے تم بہت تھک گئی ہو اور کل پیپر کی ٹینشن بھی ہے۔ 
+            یہ لو ایک پیارا سا ہگ 🫂، اپنی ساری تھکاوٹ مجھے دے دو اور میری ساری پازیٹو انرجی لے لو! کل کا پیپر بہت اچھا ہوگا، انشاءاللہ! ✨
+        </p>
+
+        <div class="energy-bar-container">
+            <div class="energy-bar" id="energyBar"></div>
+        </div>
+        <div style="font-size: 13px; margin-bottom: 10px;" id="energyText">انرجی لیول: 20% 🔋</div>
+
+        <div class="tap-hint" id="hintBtn">اسکرین پر ٹیپ کرو 👆</div>
+    </div>
+
+    <script>
+        let tapStep = 0;
+
+        const stages = [
+            {
+                items: ['🍫', '🍩', '🍪', '🍬', '🧁'],
+                emoji: '🫂🍫',
+                title: 'یہ لو ڈھیر ساری چاکلیٹس!',
+                msg: 'تھوڑا میٹھا کھا لو تاکہ موڈ فریش ہو جائے اور دماغ کو فوری انرجی ملے۔ تم بہت اسٹرانگ ہو! 💪🍫',
+                energy: '50%',
+                energyLabel: 'انرجی لیول: 50% (چاکلیٹ بوسٹ ⚡)',
+                hint: 'ایک بار پھر ٹیپ کرو 👆'
+            },
+            {
+                items: ['🌹', '🌸', '💐', '🌷', '🌻'],
+                emoji: '🫂💐',
+                title: 'اور یہ پھول میری پیاری جان کے لیے!',
+                msg: 'تم بالکل ان پھولوں کی طرح پیاری ہو، غصے میں بھی کیوٹ لگتی ہو! بس اب ایک پیاری سی اسمائل دے دو۔ 🌸✨',
+                energy: '80%',
+                energyLabel: 'انرجی لیول: 80% (فلاور پاور 🌷)',
+                hint: 'آخری بار ٹیپ کرو 👆'
+            },
+            {
+                items: ['💋', '😘', '❤️', '💖', '🥰'],
+                emoji: '😘❤️',
+                title: 'ڈھیر سارا پیار اور بیسٹ آف لک!',
+                msg: 'کل کا پیپر تمہارا بہت زبردست ہونے والا ہے! میں ہر وقت تمہارے ساتھ ہوں۔ اب ریلیکس ہو جاؤ، آئی لو یو سو مچ! 😘❤️',
+                energy: '100%',
+                energyLabel: 'انرجی لیول: 100% فل چارج! 🚀❤️',
+                hint: 'جتنا چاہو ٹیپ کرتی رہو! 💖'
+            }
+        ];
+
+        function handleTap(e) {
+            const currentStage = stages[Math.min(tapStep, stages.length - 1)];
+
+            // متن اور ایموجی اپڈیٹ کریں
+            if (tapStep < stages.length) {
+                document.getElementById('mainEmoji').innerText = currentStage.emoji;
+                document.getElementById('title').innerText = currentStage.title;
+                document.getElementById('message').innerText = currentStage.msg;
+                document.getElementById('energyBar').style.width = currentStage.energy;
+                document.getElementById('energyText').innerText = currentStage.energyLabel;
+                document.getElementById('hintBtn').innerText = currentStage.hint;
+            }
+
+            // اسکرین پر چاکلیٹس / پھول / کسز کی بارش
+            spawnItems(currentStage.items, e.clientX, e.clientY);
+            tapStep++;
+        }
+
+        function spawnItems(itemList, clickX, clickY) {
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-item';
+                el.innerText = itemList[Math.floor(Math.random() * itemList.length)];
+                
+                // اسکرین پر مختلف جگہوں سے نکلنے کا ایفیکٹ
+                const randomX = Math.random() * (window.innerWidth - 50);
+                const randomY = (window.innerHeight * 0.5) + (Math.random() * (window.innerHeight * 0.4));
+                
+                el.style.left = randomX + 'px';
+                el.style.top = randomY + 'px';
+                el.style.fontSize = (Math.random() * 25 + 25) + 'px';
+                el.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+
+                document.body.appendChild(el);
+
+                setTimeout(() => {
+                    el.remove();
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
